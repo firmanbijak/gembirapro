@@ -1,0 +1,47 @@
+{
+  "format": [
+    "regionCode",
+    "village",
+    "districtCode",
+    "district",
+    "regencyCode",
+    "regency",
+    "provinceCode",
+    "province",
+    "postalCodes"
+  ],
+  "coverage": {
+    "villages": 83762,
+    "provinces": 38,
+    "regencies": 514,
+    "districts": 7285,
+    "postalCodes": 10632,
+    "withoutPostalCode": 0
+  },
+  "sha256": "dc0b312f6eb8449b8bde4825fd7ddff564f866d04853fb6f6bf815c99cb5c848",
+  "note": "Pinned Emsifa v2 snapshot, not a claim of real-time government certification. Missing postal codes are never inferred.",
+  "sources": [
+    {
+      "repository": "https://github.com/emsifa/api-wilayah-indonesia",
+      "branch": "gh-pages",
+      "commit": "b66c67820ebcfe5d5df78e82d821218c8879faff",
+      "apiVersion": "v2",
+      "updatedAt": "2026-11-08",
+      "files": [
+        "v2/provinces.json",
+        "v2/regencies/??.json",
+        "v2/districts/??.??.json",
+        "v2/villages/??.??.??.json",
+        "v2/stats.json"
+      ],
+      "sourceIndex": "source-files.sha256",
+      "sourceIndexSha256": "f82123bccd477e0ac432da374e96fe6429488e028737ad6b552d5351ecc72192",
+      "licenseDeclaration": "https://github.com/emsifa/api-wilayah-indonesia#lisensi"
+    }
+  ],
+  "attribution": [
+    "https://github.com/emsifa/api-wilayah-indonesia",
+    "https://github.com/cahyadsn/wilayah",
+    "https://github.com/cahyadsn/wilayah_kodepos"
+  ]
+}

@@ -1,0 +1,15 @@
+.container { min-width: 0; }
+.desktop { display: contents; }
+.mobile { display: none; }
+@media (max-width: 700px) {
+  .container { width: 100%; }
+  .desktop { display: none; }
+  .mobile { display: block; border: 1px solid #d5e4f8; border-radius: 16px; background: linear-gradient(125deg, #f0f6ff, #fff); box-shadow: var(--hp-shadow-soft); }
+  .mobile > summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 16px; color: #0753c4; font-size: 16px; font-weight: 650; cursor: pointer; list-style: none; }
+  .mobile > summary::-webkit-details-marker { display: none; }
+  .mobile > summary svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile[open] > summary { border-bottom: 1px solid #dce7f6; }
+  .mobile[open] > summary svg { transform: rotate(180deg); }
+  .mobile > summary:focus-visible { outline: 3px solid #0753c4; outline-offset: 3px; border-radius: 14px; }
+  .mobile > nav { padding: 10px; }
+}

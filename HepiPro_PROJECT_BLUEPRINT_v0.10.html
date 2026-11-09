@@ -1,0 +1,3046 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HepiPro Project Blueprint v0.10</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f8f7;font:16px/1.7 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#19352c}main{max-width:1040px;margin:26px auto 90px;padding:28px 34px;background:white;border-radius:16px;border:1px solid #d8e5df;box-shadow:0 8px 25px #19352c0a}h1,h2,h3{line-height:1.25;color:#0b5842;scroll-margin-top:24px}h1{font-size:2rem}h2{font-size:1.42rem;margin-top:2.2rem;border-bottom:1px solid #e2eee9;padding-bottom:.5rem}h3{font-size:1.15rem;margin-top:1.6rem}blockquote{margin:14px 0;padding:10px 18px;border-left:4px solid #14835e;background:#edf7f2}table{border-collapse:collapse;width:100%;font-size:.91rem;display:block;overflow:auto}th,td{border:1px solid #dbe8e1;padding:9px 10px;vertical-align:top;min-width:95px}th{background:#e6f3ec;text-align:left}tr:nth-child(even) td{background:#fafcfb}code{padding:.12em .3em;background:#edf3ef;border-radius:4px}pre{padding:16px;overflow:auto;background:#122c25;color:#e8fff3;border-radius:10px}pre code{background:none;color:inherit;padding:0}a{color:#057c51}li{margin:.25em 0}.top{background:#064b39;color:#fff;padding:16px 22px}.top a{color:#c3ffde;margin-right:16px;text-decoration:none;font-weight:600}.note{border:1px solid #a8caba;background:#eff8f2;border-radius:12px;padding:14px 18px;margin-bottom:26px}@media(max-width:640px){main{margin:0;padding:18px;border-radius:0}h1{font-size:1.6rem}table{font-size:.82rem}}
+</style></head><body><nav class="top">HepiPro · Blueprint v0.10</nav><main><div class="note"><strong>HepiPro · Draft v0.10</strong><p>VPS, SSH, dan VS Code sudah terhubung; folder proyek dibuat. Codex dan website belum dipasang. Keputusan komisi/legal tetap TBD.</p></div><h1
+id="project-blueprint--hepipro--platform-mlm-satu-perusahaan">PROJECT
+BLUEPRINT — HEPIPRO | PLATFORM MLM SATU PERUSAHAAN</h1>
+<blockquote>
+<p><strong>Status:</strong> DRAFT v0.10 — 21 keputusan desain FIX; VPS
+dan SSH/VS Code sudah disiapkan; spesifikasi bisnis/legal belum
+disetujui<br />
+<strong>Tanggal:</strong> 6 November 2026 (Asia/Jakarta)<br />
+<strong>Pemilik dokumen:</strong> Product Owner / Founder (belum
+ditunjuk namanya)<br />
+<strong>Nama resmi platform:</strong> HepiPro (teknis:
+<code>hepipro</code>)<br />
+<strong>Jenis platform:</strong> MLM satu perusahaan
+(<em>single-company</em>)<br />
+<strong>Produk:</strong> Campuran fisik dan digital<br />
+<strong>Marketing plan:</strong> Hybrid — <strong>BELUM ADA FORMULA
+BONUS YANG DISETUJUI</strong><br />
+<strong>Sasaran skala:</strong> <strong>&gt;1.000.000 member
+terdaftar</strong> (bukan asumsi 1 juta pengguna bersamaan)<br />
+<strong>Penggunaan dokumen:</strong> Acuan diskusi bisnis, legal,
+arsitektur, backlog, dan Codex. <strong>Bukan izin untuk langsung
+go-live.</strong></p>
+</blockquote>
+<h2 id="0a-panduan-eksekusi-untuk-pemilik-proyek-nol-coding-fix">0A.
+Panduan eksekusi untuk pemilik proyek NOL CODING [FIX]</h2>
+<p><strong>Profil pelaksana:</strong> pemilik proyek tidak diasumsikan
+memahami coding, terminal, Git, database, deployment, atau istilah
+teknis. Instruksi harus <strong>singkat, berurutan, dan dapat langsung
+diikuti</strong>.</p>
+<p><strong>Format WAJIB setiap langkah implementasi:</strong></p>
+<ol type="1">
+<li><strong>Tujuan:</strong> hasil konkret yang ingin dicapai (1
+kalimat).</li>
+<li><strong>Buka:</strong> aplikasi/menu/folder yang harus dibuka;
+sebutkan nama tombol bila ada.</li>
+<li><strong>Lakukan:</strong> tindakan bernomor; jika ada kode/command,
+sediakan teks <strong>siap salin-tempel</strong>, sebutkan lokasi
+menempelnya.</li>
+<li><strong>Cek berhasil:</strong> apa yang harus terlihat; jangan
+menganggap berhasil tanpa verifikasi.</li>
+<li><strong>Jika gagal:</strong> pesan/error yang perlu disalin dan
+tindakan aman berikutnya.</li>
+<li><strong>Lanjut:</strong> satu langkah berikutnya saja, setelah hasil
+sebelumnya diperiksa.</li>
+</ol>
+<p><strong>Aturan penyampaian:</strong></p>
+<ul>
+<li>Satu tahap per instruksi; hindari memberi 10 langkah besar
+sekaligus.</li>
+<li>Terangkan istilah baru dalam satu kalimat saat pertama disebut,
+tidak perlu kuliah teori.</li>
+<li>Bedakan jelas <strong>yang dikerjakan pemilik proyek</strong>,
+<strong>yang dikerjakan Codex</strong>, dan <strong>yang memerlukan
+profesional legal/finance</strong>.</li>
+<li>Jangan meminta pengguna menulis kode dari nol bila bisa disiapkan
+sebagai prompt/berkas/perintah siap pakai.</li>
+<li>Jangan menjalankan perintah yang menghapus data, membuat pembayaran,
+atau deploy produksi tanpa pengamanan dan persetujuan eksplisit.</li>
+<li>Tiap hasil harus punya checkpoint:
+<code>Belum mulai | Sedang dikerjakan | Terverifikasi | Terhalang</code>.</li>
+<li>Selalu tampilkan status tes apa adanya:
+<code>Lulus / Gagal / Belum dijalankan</code>.</li>
+<li>Jangan memperluas scope, menambah tool, atau mengubah arsitektur
+tanpa alasan yang relevan.</li>
+</ul>
+<p><strong>Urutan belajar-dengan-mengerjakan:</strong></p>
+<ul>
+<li><strong>Sekarang:</strong> koneksi VPS dan folder kerja sudah
+tersedia; buka folder proyek di VS Code, pasang Codex, lalu masukkan
+blueprint. Spesifikasi bisnis/legal yang belum diputuskan tetap
+<code>[TBD]</code> dan belum boleh diisi AI.</li>
+<li><strong>Berikutnya:</strong> buat Git repository dan kerangka proyek
+melalui Codex, satu tugas kecil per langkah; jangan aktifkan voucher
+berbayar atau komisi produksi sebelum gate bisnis/legal.</li>
+<li><strong>Setiap tahap berikutnya:</strong> satu prompt Codex kecil →
+jalankan → cek output → tes → catat hasil → lanjut.</li>
+</ul>
+<p><strong>Template jawaban praktis:</strong>
+<code>Tujuan → Klik/Buka → Salin-tempel → Cek hasil → Kalau error → Next</code>.</p>
+<h2 id="0b-persetujuan-desain-v07--21-fix--1-usulan">0B. Persetujuan
+desain v0.7 — [21 FIX + 1 USULAN]</h2>
+<p>Pada 6 November 2026, pemilik proyek menyetujui <strong>21 dari 22
+usulan desain A01–D07</strong>. <strong>A05 (Redis + BullMQ) tetap
+[USULAN]</strong>. Persetujuan ini tidak mengesahkan marketing plan,
+angka komisi, legalitas voucher/produk, kesiapan produksi, atau hasil
+pengujian.</p>
+<p><strong>Dokumen sumber keputusan:</strong>
+<code>DECISION_REGISTER_v0.7.md</code> (memuat tabel semua item, detail
+batasan, TBD, dan gate).</p>
+<p><strong>FIX konsep:</strong> kategori/status atau pemisahan domain
+disetujui, sedangkan hak akses dan aturan transisinya masih [TBD].
+<strong>FIX prinsip:</strong> tujuan kontrol disetujui,
+implementasi/vendor/ambang belum diputuskan.</p>
+<hr />
+<h2 id="0c-identitas-proyek-hepipro-fix--6-november-2026">0C. Identitas
+proyek HepiPro [FIX — 6 November 2026]</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Komponen</th>
+<th>Nilai</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nama brand</td>
+<td><strong>HepiPro</strong></td>
+<td>[FIX]</td>
+</tr>
+<tr class="even">
+<td>Domain utama</td>
+<td><strong><code>hepipro.com</code></strong></td>
+<td>[FIX] nama domain; DNS/HTTPS <strong>belum
+terkonfirmasi</strong></td>
+</tr>
+<tr class="odd">
+<td>Dashboard member</td>
+<td><strong><code>hepipro.com/app</code></strong></td>
+<td>[USULAN DISETUJUI SEBAGAI ARAH UI]; implementasi belum dimulai</td>
+</tr>
+<tr class="even">
+<td>Registrasi / login</td>
+<td><code>/register</code> / <code>/login</code></td>
+<td>[USULAN] jalur web</td>
+</tr>
+<tr class="odd">
+<td>Admin dan API</td>
+<td><code>/admin</code> dan <code>/api/v1</code></td>
+<td>[USULAN] jalur web; wajib authorization server-side</td>
+</tr>
+<tr class="even">
+<td>Nama teknis / folder kode</td>
+<td><code>hepipro</code> / <code>hepipro-platform</code></td>
+<td>Folder proyek VPS dibuat; Git repo belum dibuat</td>
+</tr>
+<tr class="odd">
+<td>Provider VPS</td>
+<td>IDCloudHost</td>
+<td>Sudah dipakai</td>
+</tr>
+<tr class="even">
+<td>Nama VPS</td>
+<td><code>hepipro-server-01</code></td>
+<td>Running, dilihat di panel dan terminal</td>
+</tr>
+<tr class="odd">
+<td>IP publik VPS</td>
+<td><code>103.181.142.34</code></td>
+<td>Terlihat di panel dan digunakan untuk SSH</td>
+</tr>
+<tr class="even">
+<td>OS VPS</td>
+<td>Ubuntu 24.04 LTS</td>
+<td>Terlihat di panel dan terminal</td>
+</tr>
+<tr class="odd">
+<td>Kapasitas VPS tahap awal</td>
+<td>2 vCPU / 2 GB RAM / 60 GB disk</td>
+<td>Untuk development dan pilot ringan, <strong>bukan</strong> 1 juta
+pengguna serentak</td>
+</tr>
+<tr class="even">
+<td>User VPS</td>
+<td><code>hepiproadmin</code></td>
+<td>Terverifikasi via terminal SSH</td>
+</tr>
+<tr class="odd">
+<td>Nama SSH key</td>
+<td><code>hepipro_vps_id_ed25519</code> (ED25519)</td>
+<td>Public key terpasang di IDCloudHost; private key tetap di
+Windows</td>
+</tr>
+<tr class="even">
+<td>Path private key lokal</td>
+<td><code>C:/Users/User/.ssh/hepipro_vps_id_ed25519</code></td>
+<td>Hanya referensi lokasi; <strong>jangan</strong> simpan isinya</td>
+</tr>
+<tr class="odd">
+<td>Alias VS Code Remote SSH</td>
+<td><code>hepipro-vps</code></td>
+<td>Terkoneksi</td>
+</tr>
+<tr class="even">
+<td>Folder proyek di VPS</td>
+<td><code>/home/hepiproadmin/hepipro-platform</code></td>
+<td>Sudah dibuat menurut hasil pengguna</td>
+</tr>
+<tr class="odd">
+<td>Nama database</td>
+<td><code>hepipro_db</code></td>
+<td>[USULAN] belum dibuat</td>
+</tr>
+<tr class="even">
+<td>Nama web / API service</td>
+<td><code>hepipro-web</code> / <code>hepipro-api</code></td>
+<td>[USULAN] belum dibuat</td>
+</tr>
+<tr class="odd">
+<td>Kode member &amp; referral</td>
+<td><code>HP001</code>, <code>HP002</code>, ...,
+<code>HP1000</code></td>
+<td>[FIX]; nomor naik otomatis, minimal 3 digit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rahasia:</strong> Dokumen/repository <strong>tidak boleh
+menyimpan</strong> password VPS, passphrase, isi private SSH key, token,
+ataupun file <code>.env</code> yang memuat kredensial. Nama file dan
+lokasi key bukan isinya.</p>
+<p><strong>Status keputusan desain tetap:</strong> 21 item [FIX], A05
+Redis + BullMQ [USULAN]. Formula komisi, nominal voucher, detail payout,
+dan hasil pemeriksaan legal tetap [TBD]/[BLOCKER].</p>
+<hr />
+<h2 id="0-aturan-membaca-dokumen">0. Aturan membaca dokumen</h2>
+<ul>
+<li><strong>[FIX]</strong> = dikonfirmasi oleh pemilik proyek.</li>
+<li><strong>[USULAN]</strong> = rekomendasi arsitektur/produk, perlu
+persetujuan.</li>
+<li><strong>[TBD]</strong> = belum diputuskan; dilarang diisi
+berdasarkan asumsi AI/developer.</li>
+<li><strong>[BLOCKER]</strong> = keputusan atau bukti yang
+<strong>wajib</strong> tersedia sebelum fitur terkait
+dibuat/diaktifkan.</li>
+<li><strong>[GATE]</strong> = pemeriksaan resmi dengan <em>sign-off</em>
+bisnis/legal/finance/engineering.</li>
+<li>Prioritas <strong>P0</strong> wajib untuk MVP/pilot yang menyentuh
+uang/data; <strong>P1</strong> penting; <strong>P2</strong> fase
+lanjutan.</li>
+<li>Dokumen ini tidak menetapkan persentase, nominal, level, cap, masa
+aktif, atau jadwal bonus/komisi apa pun.</li>
+<li>Implementasi perhitungan komisi <strong>tidak boleh
+diproduksikan</strong> sampai marketing plan resmi, simulasi, sumber
+dana dari penjualan barang yang diperbolehkan, dan kajian legal
+disetujui.</li>
+</ul>
+<h3 id="01-prinsip-eksekusi--coding-fix--standar-kerja-proyek">0.1
+Prinsip eksekusi &amp; coding [FIX — standar kerja proyek]</h3>
+<p><strong>Sederhana, jelas, aman.</strong> Dokumen lengkap untuk
+referensi; pekerjaan harian harus ringkas dan dapat diuji.</p>
+<ol type="1">
+<li><strong>One task, one outcome:</strong> satu tiket = satu tujuan,
+batas scope, dan acceptance criteria terukur.</li>
+<li><strong>Plan → Implement → Test → Review → Next:</strong> jangan
+lompat tahap; laporkan hasil secara singkat.</li>
+<li><strong>Clean code:</strong> nama jelas, fungsi fokus, modul
+berdasarkan domain, validasi di boundary, tidak ada logika bisnis
+duplikat.</li>
+<li><strong>No overengineering:</strong> jangan tambah microservices,
+abstraksi, queue, cache, dependensi, atau pola kompleks tanpa kebutuhan
+yang terbukti. Pengecualian: kontrol keamanan/keuangan dan persyaratan
+skala yang tervalidasi.</li>
+<li><strong>Minimal diff, no breaking changes:</strong> pertahankan
+API/alur lama; perubahan kontrak perlu migration plan dan regression
+test.</li>
+<li><strong>Test sesuai risiko:</strong> unit test untuk business rules,
+integration test untuk DB/API, serta security/finance regression untuk
+area sensitif. Jangan mengklaim hasil test yang belum dijalankan.</li>
+<li><strong>TBD bukan izin mengarang:</strong> jika keputusan bisnis
+belum tersedia, buat kontrak/schema/placeholder aman tanpa perilaku
+komisi aktif.</li>
+<li><strong>1 juta+ member adalah target kapasitas, bukan izin membuat
+sistem rumit:</strong> ukur dengan benchmark dan optimalkan bottleneck
+yang nyata.</li>
+</ol>
+<p><strong>Format tugas Codex (wajib ringkas):</strong>
+<code>Tujuan → Scope/file terdampak → Batasan → Acceptance criteria → Test → Output ringkas</code>.</p>
+<p><strong>Format laporan Codex:</strong>
+<code>Changed | Tests (executed/pass/fail/not run) | Risks/Blockers | Next</code>.</p>
+<p><strong>Definition of Done per task:</strong> perubahan terfokus,
+lint/type-check/test relevan dijalankan atau disebut belum dijalankan,
+tidak ada regresi yang diketahui, dan tidak ada formula bisnis baru
+tanpa persetujuan.</p>
+<hr />
+<h2 id="1-ringkasan-eksekutif">1. Ringkasan eksekutif</h2>
+<h3 id="11-tujuan-fix--usulan">1.1 Tujuan [FIX + USULAN]</h3>
+<p>Membangun platform operasional <strong>untuk satu perusahaan</strong>
+dengan jaringan penjualan berjenjang. Sistem harus mampu mencatat
+hubungan sponsor tunggal, mengelola produk dan transaksi nyata, menguji
+serta mengeksekusi perhitungan komisi berbasis aturan yang sudah
+disetujui, membukukan kewajiban komisi, dan memproses pencairan secara
+terkendali. Sistem harus didesain agar tumbuh hingga <strong>lebih dari
+satu juta member terdaftar</strong> tanpa mengandalkan query pohon penuh
+per halaman atau per transaksi.</p>
+<h3 id="12-hasil-bisnis-yang-ingin-dicapai-usulan">1.2 Hasil bisnis yang
+ingin dicapai [USULAN]</h3>
+<ol type="1">
+<li>Member mendaftar dan bertransaksi secara jelas, aman, dan dapat
+ditelusuri.</li>
+<li>Konsumen dapat melihat, membeli, menerima, serta mengajukan
+pengembalian produk sesuai kebijakan yang berlaku.</li>
+<li>Perusahaan memiliki rekaman jaringan yang konsisten dan dapat
+diaudit.</li>
+<li>Komisi—bila telah disetujui secara legal—dapat ditelusuri sampai
+<strong>transaksi dasar dan versi aturan</strong>.</li>
+<li>Finance dapat merekonsiliasi penjualan, kewajiban komisi, pemotongan
+yang berlaku, dan transfer nyata.</li>
+<li>Sistem memiliki kontrol keamanan, ketersediaan, observabilitas,
+backup, dan prosedur pemulihan.</li>
+</ol>
+<h3 id="13-pembatas-penting">1.3 Pembatas penting</h3>
+<p><strong>Target 1 juta+</strong> adalah kebutuhan desain dan pengujian
+kapasitas, <strong>bukan klaim platform telah mampu melayani 1 juta
+pengguna</strong>. Angka pengguna bersamaan, puncak kunjungan, volume
+transaksi, serta kriteria performa wajib dihitung dari proyeksi bisnis
+dan dibuktikan dengan pengujian beban.</p>
+<hr />
+<h2 id="2-keputusan-yang-sudah-dikunci">2. Keputusan yang sudah
+dikunci</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Keputusan</th>
+<th>Status</th>
+<th>Implikasi teknis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D-001</td>
+<td>Platform untuk satu perusahaan MLM</td>
+<td>[FIX]</td>
+<td>Satu domain bisnis; <strong>tidak</strong> membutuhkan multi-tenant
+sebagai fitur bisnis.</td>
+</tr>
+<tr class="even">
+<td>D-002</td>
+<td>Produk campuran fisik dan digital</td>
+<td>[FIX]</td>
+<td>Satu katalog dan order engine dengan <strong>dua tipe
+fulfillment</strong> serta pemeriksaan kelayakan komisi per SKU.</td>
+</tr>
+<tr class="odd">
+<td>D-003</td>
+<td>Marketing plan hybrid</td>
+<td>[FIX] sebagai label saja</td>
+<td>Jenis komponen/struktur/persentase <strong>[TBD]</strong>. Jangan
+menebak bahwa hybrid = binary + unilevel.</td>
+</tr>
+<tr class="even">
+<td>D-004</td>
+<td>Skala target &gt;1.000.000 member</td>
+<td>[FIX]</td>
+<td>Desain indeks, pagination, read model, queue, pengujian kapasitas,
+dan observabilitas sejak awal.</td>
+</tr>
+<tr class="odd">
+<td>D-005</td>
+<td>Mata uang pembukuan utama IDR</td>
+<td>[USULAN]</td>
+<td>Nilai rupiah integer; pembulatan, perpajakan, dan multi-currency
+[TBD].</td>
+</tr>
+<tr class="even">
+<td>D-006</td>
+<td>Arsitektur awal modular monolith + worker</td>
+<td>[FIX A01]</td>
+<td>Satu batas transaksi yang jelas; ekstraksi layanan hanya bila
+terbukti perlu.</td>
+</tr>
+<tr class="odd">
+<td>D-007</td>
+<td>PostgreSQL sebagai sumber data transaksional</td>
+<td>[FIX A02]</td>
+<td>Constraint kuat, transaksi ACID, indeks dan read replica bila
+diperlukan.</td>
+</tr>
+<tr class="even">
+<td>D-008</td>
+<td>Alur penjualan fisik/digital berbeda</td>
+<td>[FIX A06]</td>
+<td>Inventory/shipping dan entitlement/license harus dipisah pada domain
+fulfillment.</td>
+</tr>
+<tr class="odd">
+<td>D-009</td>
+<td>Satu relasi: sponsor = upline langsung; tidak ada manual
+placement</td>
+<td>[FIX]</td>
+<td>Gunakan <code>sponsor_id</code> sebagai parent jaringan; jangan buat
+fitur memilih upline.</td>
+</tr>
+<tr class="even">
+<td>D-010</td>
+<td>Downline langsung dan kedalaman jaringan tanpa batas</td>
+<td>[FIX]</td>
+<td>Pagination dan query indeks; bukan berarti kedalaman komisi tanpa
+batas.</td>
+</tr>
+<tr class="odd">
+<td>D-011</td>
+<td>Sponsor hanya bisa dikoreksi oleh admin atas kesalahan
+terverifikasi</td>
+<td>[FIX]</td>
+<td>Workflow koreksi beralasan, bukti, audit, validasi cycle dan dampak
+komisi.</td>
+</tr>
+<tr class="even">
+<td>D-012</td>
+<td>Sponsor referral valid dipakai; tanpa referral memakai ID default
+Superadmin</td>
+<td>[FIX]</td>
+<td>Sponsor default hanya memengaruhi pendaftaran sesudah konfigurasi
+berubah; tidak memindahkan member lama.</td>
+</tr>
+<tr class="odd">
+<td>D-013</td>
+<td>Kode member <code>HP001</code>, <code>HP002</code>,
+<code>HP999</code>, <code>HP1000</code>, ...</td>
+<td>[FIX]</td>
+<td>Prefix HP, sequence unik, padding minimum 3 digit, tanpa lebar
+maksimum tetap.</td>
+</tr>
+<tr class="even">
+<td>D-014</td>
+<td>Hanya member berstatus <code>Aktif</code> dapat mengajak
+downline</td>
+<td>[FIX]</td>
+<td>Validasi di server pada saat registrasi, termasuk sponsor
+default.</td>
+</tr>
+<tr class="odd">
+<td>D-015</td>
+<td>Pendaftaran mandiri atau didaftarkan upline memerlukan
+<strong>voucher yang dibeli</strong></td>
+<td>[FIX]</td>
+<td>Satu voucher valid wajib untuk satu aktivasi pendaftaran;
+jenis/nominal voucher [TBD].</td>
+</tr>
+<tr class="even">
+<td>D-016</td>
+<td>Voucher valid berhasil ditebus dalam registrasi =&gt; member
+otomatis <code>Aktif</code></td>
+<td>[FIX]</td>
+<td>Redeem dan pembuatan member harus atomik/idempotent; verifikasi
+syarat wajib tetap diberlakukan.</td>
+</tr>
+<tr class="odd">
+<td>D-017</td>
+<td>Mendukung <strong>Repeat Order</strong> (pembelian ulang) produk
+setelah member terdaftar</td>
+<td>[FIX]</td>
+<td>Gunakan modul order/checkout yang sama, bukan pendaftaran/voucher
+kedua; catat histori pembelian dan sumber komisi per order item.</td>
+</tr>
+<tr class="even">
+<td>D-018</td>
+<td>Nilai/aturan komisi Repeat Order <strong>dapat disesuaikan oleh
+admin berwenang</strong></td>
+<td>[FIX: kemampuan konfigurasi]</td>
+<td>Aturan disimpan per versi dengan tanggal efektif dan audit; tarif,
+basis, penerima, level, syarat, dan siapa tepatnya yang boleh mengubah
+<strong>[TBD]</strong>.</td>
+</tr>
+<tr class="odd">
+<td>D-019</td>
+<td>Security, pencegahan bug, anti-peretasan, dan anti-manipulasi
+menjadi kebutuhan desain utama</td>
+<td>[FIX: tujuan keamanan]</td>
+<td>Wajib ada secure-by-default, kontrol anti-fraud finansial, tes
+otomatis, audit, backup dan verifikasi independen sesuai risiko. Detail
+tool/policy pada §11 adalah [USULAN].</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2a-step-2--aturan-jaringan-dan-voucher-baseline-terkini">2A.
+STEP 2 — Aturan jaringan dan voucher (baseline terkini)</h2>
+<h3 id="2a1-registrasi-dan-sponsor-fix">2A.1 Registrasi dan sponsor
+[FIX]</h3>
+<ol type="1">
+<li>Pendaftaran mandiri melalui link referral: gunakan sponsor dari
+<code>ref</code> yang <strong>valid dan Aktif</strong>.</li>
+<li>Pendaftaran mandiri tanpa link referral: gunakan <strong>ID sponsor
+default</strong> yang ditentukan Superadmin.</li>
+<li>Pendaftaran oleh upline: upline yang mendaftarkan menjadi sponsor
+langsung <strong>jika memenuhi syarat merekrut</strong>; jangan beri
+pilihan memasukkan member ke bawah downline lain.</li>
+<li>Link referral dengan kode tidak valid/nonaktif: berikan pesan error,
+<strong>jangan</strong> diam-diam memakai sponsor default.</li>
+<li>Setiap member baru berada tepat satu level di bawah sponsornya.
+Tidak ada pemilihan placement oleh leader/member.</li>
+<li>Sponsor default dapat diganti hanya oleh Superadmin, berlaku untuk
+<strong>pendaftaran baru</strong> dan tercatat di audit log.</li>
+<li>Sponsor member lama tidak bisa diganti oleh member/leader. Koreksi
+admin hanya untuk kesalahan terverifikasi dan harus punya bukti, alasan,
+jejak audit, serta evaluasi dampak.</li>
+<li>Kode member publik: <code>HP</code> + nomor berurutan minimum 3
+digit (<code>HP001</code> sampai <code>HP999</code>, lalu
+<code>HP1000</code> dan seterusnya); <strong>jangan pakai kode ini
+sebagai identitas database atau rahasia autentikasi</strong>.</li>
+</ol>
+<h3 id="2a2-voucher-pendaftaran-dan-aktivasi-fix--tbd">2A.2 Voucher
+pendaftaran dan aktivasi [FIX + TBD]</h3>
+<p><strong>Aturan sudah disepakati:</strong> pendaftaran
+<strong>mandiri</strong> maupun <strong>oleh upline</strong> membutuhkan
+kode voucher yang <strong>dibeli dengan nilai tertentu</strong>. Setelah
+sistem memvalidasi dan menebus voucher yang sudah sah dibayar dalam
+pendaftaran, akun member <strong>otomatis berstatus
+<code>Aktif</code></strong>.</p>
+<p><strong>Alur yang wajib didukung:</strong></p>
+<ol type="1">
+<li>Pembelian voucher dicatat dan pembayaran dikonfirmasi (bukan
+berdasarkan klaim browser semata).</li>
+<li>Voucher diterbitkan dengan kode rahasia unik, terlindung, dan status
+<code>available</code>; jangan diterbitkan sebagai siap pakai jika
+pembayarannya belum sah.</li>
+<li>Registran/upline mengisi data member, sponsor ditentukan sesuai
+aturan 2A.1, serta memasukkan voucher.</li>
+<li>Server memvalidasi sponsor Aktif, keunikan identitas, persyaratan
+legal/consent, voucher aktif, pembayaran sah, belum pernah digunakan,
+dan ketentuan voucher lainnya.</li>
+<li>Dalam <strong>satu database transaction</strong>, buat member dan
+relasi sponsor, tandai voucher <code>redeemed</code>, catat
+<code>redeemed_by_member_id</code>, tanggal, sumber pendaftaran, lalu
+set status member <code>Aktif</code>.</li>
+<li>Jika ada kegagalan, rollback agar <strong>tidak</strong> ada member
+setengah jadi dan voucher tidak hangus. Permintaan ulang harus
+idempotent agar voucher tidak ditebus ganda.</li>
+<li>Kirim notifikasi dan tulis audit event setelah transaksi berhasil.
+Jangan pernah mencatat kode voucher mentah pada log.</li>
+</ol>
+<p><strong>Aturan keamanan utama:</strong> voucher hanya dapat ditebus
+<strong>sekali</strong>, kode dihasilkan acak dan tidak mudah ditebak,
+validasi/rate limit dilakukan pada server, serta penyimpanan kode harus
+menggunakan hash/token verifier yang sesuai. Angka sequence
+<code>HP</code> bukan kode voucher.</p>
+<p><strong>Belum ditentukan [TBD]:</strong> nominal/harga voucher dan
+jenis paket, apa manfaat/produk yang benar-benar diterima pembeli
+voucher, siapa yang bisa membeli atau mentransfer voucher, masa berlaku,
+pembatalan/refund, metode pembayaran, kewajiban verifikasi tambahan,
+serta apakah per member hanya sekali aktif atau ada perpanjangan.</p>
+<p><strong>Gerbang hukum wajib [BLOCKER]:</strong> voucher berbayar yang
+menjadi syarat mendaftar bisa dipandang sebagai biaya
+keanggotaan/perekrutan. Berdasarkan PP 3/2026 Pasal 51A,
+<strong>komisi/bonus dari iuran atau perekrutan tidak
+diperbolehkan</strong> dan iuran tidak wajar juga merupakan indikator
+skema piramida. Jangan menganggap nilai voucher sebagai transaksi
+penjualan barang yang otomatis berhak menghasilkan komisi. Struktur
+biaya voucher, manfaat riil, dan pemisahan dari pembayaran komisi harus
+dikaji hukum sebelum peluncuran. Produk digital juga perlu klasifikasi
+terpisah (barang vs jasa).</p>
+<h3 id="2a2b-repeat-order-pembelian-ulang-fix--tbd">2A.2B Repeat Order
+(pembelian ulang) [FIX + TBD]</h3>
+<p><strong>[FIX]</strong> Sistem mendukung <strong>Repeat Order</strong>
+untuk member yang sudah terdaftar. Komisi atas penjualan ulang harus
+<strong>dapat dikonfigurasi</strong>, tetapi <strong>tidak ada angka,
+persentase, formula, level atau syarat yang diasumsikan</strong>.
+Pembelian ulang <strong>bukan</strong> pendaftaran ulang dan
+<strong>tidak</strong> mewajibkan voucher registrasi baru.</p>
+<p><strong>Alur minimum [USULAN]:</strong></p>
+<ol type="1">
+<li>Member membuka daftar produk atau riwayat pesanan lalu memilih
+<strong>Beli Lagi</strong>; sistem membuat <strong>order baru</strong>,
+bukan menyalin pembayaran atau mengubah order lama.</li>
+<li>Checkout mencatat pembeli, sumber transaksi, SKU, kuantitas,
+harga/tax snapshot, dan status order. Item fisik dan digital mengikuti
+fulfillment masing-masing.</li>
+<li>Server menentukan apakah order termasuk <strong>repeat</strong>
+sesuai definisi bisnis yang belum diputuskan (contoh kriteria yang perlu
+dipilih: pernah membeli produk apa pun, SKU yang sama, atau paket
+tertentu). <strong>Jangan percaya flag dari browser.</strong></li>
+<li>Setelah pembayaran dan syarat pengakuan penjualan terpenuhi, sistem
+menerbitkan event penjualan per <strong>order item</strong>, dengan
+klasifikasi <code>first_order</code> / <code>repeat_order</code> yang
+dapat diaudit; <strong>hanya SKU yang legal-eligible</strong> masuk
+simulasi komisi.</li>
+<li>Commission Engine memilih <strong>versi aturan Repeat Order yang
+sudah disetujui dan berlaku saat event pengakuan</strong>; keluarkan
+rincian penerima dan nominal hanya jika formula resmi tersedia. Jika
+belum, order tetap berjalan tanpa accrual komisi.</li>
+<li>Jika order dibatalkan, diretur, atau di-refund, sistem membalik
+dampak komisi dengan reversal ter-audit dan tidak menggandakan
+pembayaran.</li>
+</ol>
+<p><strong>Pengaturan komisi [FIX kemampuan; parameter TBD]:</strong>
+admin berwenang dapat mengusulkan/mengatur aturan repeat order (mis. per
+SKU/kategori/periode menurut keputusan bisnis). Perubahan harus melalui
+validasi, approval sesuai pemisahan tugas, <strong>versi aturan dan
+tanggal efektif</strong>; <strong>tidak mengubah histori komisi lama
+secara diam-diam</strong>. Antarmuka menampilkan versi aktif dan jadwal
+berikutnya; persentase/nominal default <strong>tidak
+ditentukan</strong>.</p>
+<p><strong>Belum diputuskan [TBD]:</strong> produk eligible; definisi
+repeat order; apakah hanya member atau juga pelanggan nonmember; komisi
+untuk pembeli/penjual/sponsor/upline dan kedalamannya; dasar perhitungan
+(nilai tetap/persentase/poin); tarif, batas, masa berlaku, kualifikasi,
+status member saat repeat order; ketentuan refund, pajak, dan siapa yang
+punya otoritas final mengubah kebijakan.</p>
+<p><strong>Gerbang kepatuhan [BLOCKER]:</strong> komisi repeat order
+hanya dapat diaktifkan untuk penjualan riil produk yang memenuhi hukum
+dan marketing plan yang disahkan. <strong>Voucher pendaftaran, biaya
+merekrut, atau pembelian yang sekadar membuka hak keanggotaan tidak
+otomatis menjadi dasar komisi.</strong> Kelayakan SKU digital diperiksa
+terpisah.</p>
+<h3 id="2a3-status-dan-batas-akses">2A.3 Status dan batas akses</h3>
+<ul>
+<li><strong>[FIX]</strong> Registrasi berhasil + voucher sah ditebus →
+<code>Aktif</code>; hanya member <code>Aktif</code> boleh menjadi
+sponsor pendaftaran baru.</li>
+<li><strong>[FIX KONSEP B01]</strong> Status <code>Pending</code>,
+<code>Nonaktif</code>, <code>Suspend</code>, <code>Blocked</code> dapat
+ada untuk kondisi lain; detail hak login dan masa berlaku belum
+disetujui.</li>
+<li><strong>[TBD]</strong> Aturan kapan member menjadi
+<code>Nonaktif</code>/kedaluwarsa, reaktivasi, refund voucher setelah
+aktivasi, dan apakah ada pengaruh pada jaringan yang sudah
+terbentuk.</li>
+<li>Kedalaman jaringan <strong>tidak</strong> sama dengan kedalaman
+komisi (masih [TBD]).</li>
+</ul>
+<h3 id="2a4-entitas-dan-acceptance-minimum-untuk-voucher">2A.4 Entitas
+dan acceptance minimum untuk voucher</h3>
+<p>Tabel [USULAN]: <code>voucher_products</code> (nominal dan
+klasifikasi legal), <code>voucher_orders</code> (pembelian),
+<code>vouchers</code> (kode hash, status, order pemilik),
+<code>voucher_redemptions</code> (pemakaian unik dan audit).
+<code>members</code> menyimpan status dan <code>sponsor_id</code> dengan
+constraint serta histori koreksi.</p>
+<p><strong>Acceptance P0:</strong></p>
+<ul>
+<li>Satu voucher dipakai dua pendaftaran bersamaan → hanya satu
+berhasil; yang lain error aman.</li>
+<li>Registrasi gagal sesudah validasi → voucher tetap dapat dipakai,
+tidak ada member parsial.</li>
+<li>Voucher belum dibayar/diblokir/sudah terpakai → ditolak.</li>
+<li>Registrasi mandiri maupun oleh upline dengan voucher valid → status
+<code>Aktif</code>, sponsor tepat.</li>
+<li>Tanpa link referral → sponsor default; link invalid tidak jatuh ke
+default.</li>
+<li>Sponsor nonaktif → ditolak; koreksi sponsor hanya melalui workflow
+admin ter-audit.</li>
+<li>Pemanggilan ulang request yang sama tidak membuat dua member atau
+dua redemption.</li>
+</ul>
+<hr />
+<h2 id="3-hal-yang-belum-ditentukan--jangan-dikarang">3. Hal yang belum
+ditentukan — jangan dikarang</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Keputusan terbuka</th>
+<th>Dampak jika kosong</th>
+<th>Penanggung jawab yang disarankan</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O-001</td>
+<td>Nama PT, legalitas, KBLI, NIB, izin usaha penjualan langsung</td>
+<td>Go-live terhambat</td>
+<td>Legal + Founder</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="even">
+<td>O-002</td>
+<td>Daftar produk/SKU fisik, sertifikasi dan hak distribusi
+eksklusif</td>
+<td>Tidak boleh dianggap eligible untuk program</td>
+<td>Product + Legal</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="odd">
+<td>O-003</td>
+<td>Daftar SKU digital: barang tak berwujud, lisensi, langganan, akses,
+atau jasa</td>
+<td>Kelayakan penjualan langsung dan komisi berbeda</td>
+<td>Legal + Product</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="even">
+<td>O-004</td>
+<td>Definisi resmi marketing plan hybrid, jenis bonus dan rumus</td>
+<td>Commission engine belum boleh diaktifkan</td>
+<td>Founder + Finance + Legal</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="odd">
+<td>O-005</td>
+<td>Sponsor dan placement</td>
+<td>Sponsor = parent langsung; tidak ada placement terpisah</td>
+<td>Business Owner</td>
+<td>[FIX — D-009]</td>
+</tr>
+<tr class="even">
+<td>O-006</td>
+<td>Kedalaman, direct downline, koreksi sponsor</td>
+<td>Tanpa batas; hanya admin koreksi dengan audit. Kebijakan dampak
+komisi [TBD]</td>
+<td>Business Owner</td>
+<td>[SEBAGIAN FIX]</td>
+</tr>
+<tr class="odd">
+<td>O-007</td>
+<td>Aktivasi dengan voucher dibeli [FIX]; nominal, masa aktif, refund,
+identitas dan legalitas [TBD]</td>
+<td>Registrasi dan compliance</td>
+<td>Business Owner + Legal</td>
+<td>[BLOCKER legal/nominal]</td>
+</tr>
+<tr class="even">
+<td>O-008</td>
+<td>Rank, syarat kualifikasi, poin/volume, reset/carry-over,
+periode</td>
+<td>Perhitungan dan jadwal</td>
+<td>Business Owner + Finance</td>
+<td>[TBD]</td>
+</tr>
+<tr class="odd">
+<td>O-009</td>
+<td>Eligible sales event: paid/delivered/return window dan waktu
+pengakuan</td>
+<td>Komisi/reversal</td>
+<td>Finance + Legal</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="even">
+<td>O-010</td>
+<td>Harga ritel, biaya pokok, pajak, komponen margin, promosi</td>
+<td>Commerce dan profitabilitas</td>
+<td>Finance + Product</td>
+<td>[TBD]</td>
+</tr>
+<tr class="odd">
+<td>O-011</td>
+<td>Refund, retur, chargeback, clawback komisi</td>
+<td>Ledger dan customer protection</td>
+<td>Finance + Legal</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="even">
+<td>O-012</td>
+<td>Jadwal payout, minimum, penahanan, pajak, biaya transfer,
+rekening</td>
+<td>Proses finance</td>
+<td>Finance + Legal</td>
+<td>[BLOCKER payout]</td>
+</tr>
+<tr class="odd">
+<td>O-013</td>
+<td>Peran admin/finance/CS/leader/member beserta wewenang</td>
+<td>Kontrol akses</td>
+<td>Founder + Security</td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>O-014</td>
+<td>Payment gateway, bank payout, courier/3PL, invoice, ERP</td>
+<td>Integrasi</td>
+<td>Operations + Finance</td>
+<td>[TBD]</td>
+</tr>
+<tr class="odd">
+<td>O-015</td>
+<td>Identitas konsumen non-member vs penjual langsung</td>
+<td>UX dan data model</td>
+<td>Product + Legal</td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>O-016</td>
+<td>Proyeksi aktivitas: DAU, peak RPS, orders/day, peak campaigns</td>
+<td>Sizing beban &amp; biaya</td>
+<td>Founder + Engineering</td>
+<td>[BLOCKER kapasitas final]</td>
+</tr>
+<tr class="odd">
+<td>O-017</td>
+<td>Target SLA/SLO, RPO/RTO, retensi data, lokasi hosting</td>
+<td>Kontrak operasional</td>
+<td>Engineering + Legal</td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>O-018</td>
+<td>Ruang lingkup kanal penjualan; larangan marketplace untuk barang
+program penjualan langsung</td>
+<td>Desain checkout, distribusi</td>
+<td>Legal + Sales</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="odd">
+<td>O-019</td>
+<td>Kebijakan privasi, dasar pemrosesan, verifikasi umur, KYC
+minimal</td>
+<td>PDP &amp; onboarding</td>
+<td>Legal + Security</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="even">
+<td>O-020</td>
+<td>Pajak pada penjualan fisik/digital dan pemotongan komisi</td>
+<td>Dokumen fiskal</td>
+<td>Tax + Finance</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="odd">
+<td>O-021</td>
+<td>Definisi Repeat Order: pembelian kedua pada level pembeli, SKU,
+paket, atau kategori?</td>
+<td>Penandaan order dan eligible event</td>
+<td>Business Owner + Product</td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>O-022</td>
+<td>Parameter komisi Repeat Order: nilai/persentase, penerima, level,
+basis, cap, kualifikasi dan tanggal efektif</td>
+<td>Commission Engine; <strong>belum boleh posting ke
+ledger</strong></td>
+<td>Founder + Finance + Legal</td>
+<td>[BLOCKER]</td>
+</tr>
+<tr class="odd">
+<td>O-023</td>
+<td>Otoritas edit/approval komisi Repeat Order dan aturan
+retroaktivitas</td>
+<td>RBAC, versioning dan audit</td>
+<td>Superadmin + Finance</td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>O-024</td>
+<td>Kriteria pelanggan nonmember, SKU digital dan status akun saat beli
+ulang</td>
+<td>Checkout, komisi dan compliance</td>
+<td>Product + Legal</td>
+<td>[TBD]</td>
+</tr>
+<tr class="odd">
+<td>O-025</td>
+<td>Pilihan penyedia hosting, WAF, identity/MFA, secret manager, dan
+pemantauan</td>
+<td>Konfigurasi keamanan &amp; biaya</td>
+<td>Engineering + Security</td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>O-026</td>
+<td>Matriks RBAC, pemisahan tugas approval, batas transaksi, SOP
+break-glass</td>
+<td>Risiko insider fraud dan penyalahgunaan admin</td>
+<td>Founder + Finance + Security</td>
+<td>[BLOCKER sebelum transaksi riil]</td>
+</tr>
+<tr class="odd">
+<td>O-027</td>
+<td>Retensi audit, kebijakan backup, RPO/RTO, penanganan insiden dan
+pelaporan kebocoran</td>
+<td>Pemulihan dan kepatuhan PDP</td>
+<td>Security + Legal + Engineering</td>
+<td>[BLOCKER go-live]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aturan perubahan:</strong> setiap keputusan menjadi
+<code>Approved</code> hanya setelah memiliki <em>owner</em>, tanggal,
+referensi dokumen, dan penanda tangan; perubahan setelah itu memerlukan
+ADR/Change Request, penilaian dampak, dan migrasi/regression test.</p>
+<hr />
+<h2 id="4-definisi-produk-pengguna-dan-batas-sistem">4. Definisi produk,
+pengguna, dan batas sistem</h2>
+<h3 id="41-jenis-akun-fix-konsep-b02b04-detail-role-tbd">4.1 Jenis akun
+[FIX KONSEP B02/B04; detail role TBD]</h3>
+<ul>
+<li><strong>Konsumen:</strong> membeli barang tanpa wajib menjadi
+penjual langsung; data dan hak konsumen terpisah.</li>
+<li><strong>Penjual langsung / member:</strong> akun terverifikasi yang
+berhak mengakses jaringan setelah memenuhi syarat sah.</li>
+<li><strong>Leader:</strong> member dengan akses laporan jaringan
+<strong>sesuai otorisasi</strong>, tidak bisa melihat PII seluruh
+downline secara bebas.</li>
+<li><strong>Customer Service:</strong> menangani pesanan/keluhan
+terbatas.</li>
+<li><strong>Operations/Fulfillment:</strong> stok, pengiriman, lisensi
+atau entitlement.</li>
+<li><strong>Finance Maker:</strong> mengusulkan koreksi dan batch
+payout.</li>
+<li><strong>Finance Approver:</strong> menyetujui tindakan finance
+secara terpisah.</li>
+<li><strong>Compliance/Auditor:</strong> akses bukti, kebijakan, dan log
+audit read-only.</li>
+<li><strong>Superadmin:</strong> manajemen sistem terbatas;
+<strong>tidak boleh</strong> langsung mengganti saldo/komisi tanpa
+proses persetujuan.</li>
+</ul>
+<h3 id="42-domain-bisnis-terpisah">4.2 Domain bisnis terpisah</h3>
+<ol type="1">
+<li><strong>Identity</strong> = akun login, autentikasi, identitas
+diverifikasi, persetujuan.</li>
+<li><strong>Membership</strong> = status penjual langsung, persetujuan
+kode etik, masa aktif.</li>
+<li><strong>Genealogy</strong> = satu hubungan sponsor langsung; tidak
+menggunakan placement tree terpisah.</li>
+<li><strong>Catalog/Pricing</strong> = produk, SKU, klasifikasi, status
+izin, harga, pajak.</li>
+<li><strong>Commerce</strong> = cart, order, invoice, order line,
+pembayaran.</li>
+<li><strong>Fulfillment</strong> = inventory/shipment untuk fisik;
+entitlement/delivery untuk digital.</li>
+<li><strong>Commission</strong> = evaluasi eligibility transaksi &amp;
+aturan versi resmi.</li>
+<li><strong>Ledger</strong> = jurnal kewajiban komisi dan mutasi
+akuntansi, <strong>bukan dompet elektronik</strong>.</li>
+<li><strong>Payout</strong> =
+permintaan/approval/eksekusi/reconciliation transfer.</li>
+<li><strong>Trust/Compliance/Reporting</strong> = audit, antifraud,
+laporan, data privacy.</li>
+</ol>
+<h3 id="43-yang-tidak-menjadi-asumsi-mvp">4.3 Yang tidak menjadi asumsi
+MVP</h3>
+<ul>
+<li>Multi-perusahaan/multi-tenant, multi-negara, crypto, blockchain,
+token/coin, e-money, deposit member, investasi, penghimpunan dana,
+saham, lending, crowdfunding.</li>
+<li>Unlimited level, auto-spillover, matching bonus, pairing bonus,
+fast-start bonus, rank infinity, dan reward tunai otomatis:
+<strong>semuanya [TBD]</strong>, bukan fitur bawaan.</li>
+<li>Marketplace umum, penjualan bebas langsung oleh PT di luar jaringan
+untuk SKU yang dikategorikan sebagai penjualan langsung: memerlukan
+evaluasi hukum.</li>
+<li>Komisi dari pendaftaran atau iuran perekrutan: <strong>tidak
+dijadikan fitur</strong>.</li>
+</ul>
+<hr />
+<h2 id="5-gerbang-hukum-dan-kepatuhan-indonesia--gate-l0">5. Gerbang
+hukum dan kepatuhan Indonesia — [GATE L0]</h2>
+<blockquote>
+<p><strong>Perhatian:</strong> bagian ini adalah checklist desain awal,
+<strong>bukan opini/izin hukum</strong>. Pengacara/perizinan perdagangan
+dan konsultan pajak harus mengesahkan klasifikasi SKU serta kanal
+penjualan sebelum produksi.</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>Bidang</th>
+<th>Pemeriksaan awal (per 6 Nov 2026)</th>
+<th>Konsekuensi pada desain</th>
+<th>Bukti sign-off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Penjualan langsung</td>
+<td><strong>PP 29/2021 sebagaimana diubah PP 3/2026</strong>: perusahaan
+perlu memenuhi kriteria hak distribusi eksklusif barang, program
+pemasaran, kode etik, jaringan dan penjualan barang kepada
+konsumen.</td>
+<td>Master produk, dokumen hak distribusi, marketing plan &amp; kode
+etik wajib tersedia.</td>
+<td>Pendapat legal, dokumen merek/perjanjian, izin usaha.</td>
+</tr>
+<tr class="even">
+<td>Marketing plan</td>
+<td>PP 3/2026 Pasal 43 memuat informasi minimal program pemasaran:
+barang, jenis plan, biaya registrasi, alat bantu, alur penjualan,
+formula/rupiah, simulasi, syarat bonus, jadwal pembayaran.</td>
+<td>Jangan membuat formula bonus tanpa dokumen lengkap, berbahasa
+Indonesia.</td>
+<td>Marketing plan versi disetujui + test vectors.</td>
+</tr>
+<tr class="odd">
+<td>Anti-piramida</td>
+<td>PP 3/2026 Pasal 51A antara lain melarang komisi dari
+perekrutan/iuran serta dari program bukan hasil penjualan barang.</td>
+<td>Commission engine hanya menerima transaksi barang yang dinyatakan
+eligible lewat gate legal; proses perekrutan tidak menimbulkan
+bonus.</td>
+<td>Legal review komponen bonus + sumber perhitungan.</td>
+</tr>
+<tr class="even">
+<td>Digital vs jasa</td>
+<td>PP 3/2026 Pasal 54 melarang jasa dipasarkan melalui penjualan
+langsung; melarang kategori barang tertentu, termasuk yang tidak dapat
+dialihkan kepemilikannya. Definisi barang mencakup yang tidak berwujud,
+<strong>namun tidak berarti semua produk digital otomatis
+boleh</strong>.</td>
+<td>Setiap SKU digital harus ditelaah: apakah barang tidak berwujud yang
+memenuhi ketentuan, lisensi tidak dapat dialihkan,
+jasa/akses/berlangganan, atau kategori lain. <strong>Default
+<code>commission_eligibility = blocked_pending_legal</code></strong>.</td>
+<td>Memo klasifikasi SKU satu per satu.</td>
+</tr>
+<tr class="odd">
+<td>Saluran distribusi</td>
+<td>PP 3/2026 Pasal 51 memuat larangan saluran distribusi tidak langsung
+dan online marketplace untuk barang yang tercantum pada izin penjualan
+langsung; juga melarang penjualan langsung ke konsumen tanpa jaringan
+penjual langsung.</td>
+<td>Jalur order, attribution, toko online, katalog publik, dan
+fulfillment harus ditinjau; jangan berasumsi boleh menjual di
+marketplace eksternal.</td>
+<td>Peta kanal penjualan &amp; persetujuan legal.</td>
+</tr>
+<tr class="even">
+<td>PMSE</td>
+<td><strong>PP 80/2019</strong> dan <strong>Permendag 19/2026</strong>
+(berlaku 8 Juni 2026; menggantikan Permendag 31/2023) relevan terhadap
+aktivitas perdagangan elektronik, sesuai model yang sebenarnya.</td>
+<td>Dokumen transaksi elektronik, iklan, informasi penjual/produk, tata
+kelola checkout/keluhan.</td>
+<td>Matriks perizinan PMSE.</td>
+</tr>
+<tr class="odd">
+<td>PSE Privat</td>
+<td>Panduan Komdigi: layanan perdagangan, transaksi keuangan, konten
+digital berbayar, pemrosesan data pribadi termasuk kriteria wajib daftar
+PSE Privat bila memenuhi syarat.</td>
+<td>Rencana pendaftaran melalui OSS/PB-UMKU, inventaris sistem dan
+pemrosesan data.</td>
+<td>Tanda daftar/hasil evaluasi resmi.</td>
+</tr>
+<tr class="even">
+<td>Pelindungan data</td>
+<td><strong>UU 27/2022</strong> tentang Pelindungan Data Pribadi.</td>
+<td>Dasar hukum pemrosesan, notice, minimisasi data, hak subjek, vendor
+contracts, retention/deletion, incident response.</td>
+<td>Privacy assessment, kebijakan &amp; kontrol.</td>
+</tr>
+<tr class="odd">
+<td>Payment/payout</td>
+<td>Gunakan penyedia pembayaran/transfer berizin; pencatatan komisi
+perusahaan <strong>tidak otomatis</strong> boleh beroperasi sebagai uang
+elektronik/simpanan konsumen.</td>
+<td>Komisi payable ledger ≠ e-wallet. Hindari top-up dan transfer saldo
+antarmember sampai dikaji.</td>
+<td>Perjanjian penyedia pembayaran, legal review.</td>
+</tr>
+<tr class="even">
+<td>Pajak &amp; konsumen</td>
+<td>Klasifikasi pajak menurut jenis transaksi/subjek; hak konsumen,
+pengembalian produk, tanda bukti transaksi dan aturan produk
+khusus.</td>
+<td>Invoice, tax lines, withholding records, refund &amp; dispute
+case.</td>
+<td>Tax memo, kebijakan retur, bukti izin produk.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Status kritis [BLOCKER]:</strong> voucher pendaftaran
+berbayar <strong>belum lolos legal review</strong>, dan tidak boleh
+otomatis menghasilkan komisi jaringan. Keputusan "campuran fisik dan
+digital" tidak otomatis berarti kedua jenis produk dapat dimasukkan
+sebagai dasar komisi MLM. Sampai hasil legal tertulis tersedia,
+<strong>jangan membayar komisi atas produk digital</strong>. Bahkan
+untuk barang fisik, aktifkan komisi hanya untuk SKU dan alur penjualan
+yang lolos pemeriksaan.</p>
+<p><strong>Sumber primer untuk verifikasi:</strong></p>
+<ol type="1">
+<li>PP No. 3 Tahun 2026, naskah resmi: <a
+href="https://peraturan.go.id/files/pp-no-3-tahun-2026.pdf">https://peraturan.go.id/files/pp-no-3-tahun-2026.pdf</a></li>
+<li>Metadata status PP No. 3 Tahun 2026: <a
+href="https://peraturan.bpk.go.id/Details/343972/pp-no-3-tahun-2026">https://peraturan.bpk.go.id/Details/343972/pp-no-3-tahun-2026</a></li>
+<li>PP No. 80 Tahun 2019 (PMSE): <a
+href="https://jdih.kemendag.go.id/peraturan/peraturan-pemerintah-nomor-80-tahun-2019-tentang-perdagangan-melalui-sistem-elektronik">https://jdih.kemendag.go.id/peraturan/peraturan-pemerintah-nomor-80-tahun-2019-tentang-perdagangan-melalui-sistem-elektronik</a></li>
+<li>Permendag No. 19 Tahun 2026: <a
+href="https://peraturan.bpk.go.id/Details/351720/permendag-no-19-tahun-2026">https://peraturan.bpk.go.id/Details/351720/permendag-no-19-tahun-2026</a></li>
+<li>Kriteria PSE Privat, Komdigi: <a
+href="https://pse.komdigi.go.id/panduan/kriteria-pendaftaran-pse-lingkup-privat">https://pse.komdigi.go.id/panduan/kriteria-pendaftaran-pse-lingkup-privat</a></li>
+<li>UU No. 27 Tahun 2022, naskah resmi: <a
+href="https://peraturan.go.id/files/Salinan%2BUU%2BNomor%2B27%2BTahun%2B2022.pdf">https://peraturan.go.id/files/Salinan%2BUU%2BNomor%2B27%2BTahun%2B2022.pdf</a></li>
+</ol>
+<hr />
+<h2 id="6-kebutuhan-fungsional-dan-prioritas">6. Kebutuhan fungsional
+dan prioritas</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Modul</th>
+<th>Kebutuhan</th>
+<th>MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-001</td>
+<td>Identity</td>
+<td>Registrasi, verifikasi kontak, login/logout, session revoke, reset
+password, MFA admin</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-002</td>
+<td>Membership</td>
+<td>Status calon/member, validasi umur/kecakapan, deduplikasi identitas
+sesuai kebijakan, persetujuan kode etik versi tertentu</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-003</td>
+<td>Genealogy</td>
+<td>Sponsor immutable by default; deteksi cycle; pencatatan relasi,
+perubahan sponsor hanya via koreksi admin ter-audit</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-004</td>
+<td>Genealogy</td>
+<td>Sponsor otomatis menjadi parent langsung, tanpa placement manual;
+pemeriksaan sponsor Aktif</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-005</td>
+<td>Catalog</td>
+<td>SKU fisik/digital, harga, pajak, hak distribusi/izin, status
+eligibility komisi per SKU dan versi kebijakan</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-006</td>
+<td>Order</td>
+<td>Order immutable snapshot, line items, diskon, invoice, referral
+attribution, status state machine</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-007</td>
+<td>Payment</td>
+<td>Gateway integration, signed webhook, idempotency, rekonsiliasi,
+chargeback/refund</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-008</td>
+<td>Physical fulfillment</td>
+<td>Reservasi stok, stok masuk/keluar, shipment, status kurir; minimal
+integrasi/manual-operasional tercatat</td>
+<td>P0 jika ada barang fisik</td>
+</tr>
+<tr class="odd">
+<td>FR-009</td>
+<td>Digital fulfillment</td>
+<td>Entitlement, penyerahan file/lisensi/kode, audit akses,
+revoke/refund; <strong>hanya SKU yang lolos legal</strong></td>
+<td>P0 jika digital diluncurkan</td>
+</tr>
+<tr class="even">
+<td>FR-010</td>
+<td>Commission</td>
+<td>Simulasi terhadap marketing plan yang disetujui; input dari
+penjualan barang eligible; snapshot aturan</td>
+<td>P0 dengan legal sign-off</td>
+</tr>
+<tr class="odd">
+<td>FR-011</td>
+<td>Commission</td>
+<td>Batch calculation dengan trace, idempotency, status review/approval,
+reversal</td>
+<td>P0 dengan legal sign-off</td>
+</tr>
+<tr class="even">
+<td>FR-012</td>
+<td>Finance</td>
+<td>Double-entry ledger, immutable journal, saldo komisi payable
+derived</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-013</td>
+<td>Payout</td>
+<td>Pengajuan, verifikasi rekening, maker-checker, bank provider, audit,
+reconciliation</td>
+<td>P0 untuk pilot berbayar</td>
+</tr>
+<tr class="even">
+<td>FR-014</td>
+<td>Refund</td>
+<td>Retur fisik/pembatalan digital sesuai kebijakan; financial and
+commission reversals</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-015</td>
+<td>Admin</td>
+<td>RBAC granular, audit log, approval queue, review produk/komisi,
+pencarian dan ekspor terbatas</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-016</td>
+<td>Member</td>
+<td>Dashboard akun, pesanan, jaringan scoped, komisi dengan detail
+sumber &amp; status</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-017</td>
+<td>Customer support</td>
+<td>Tiket keluhan dan sengketa, bukti aktivitas, SLA</td>
+<td>P1 (minimal kanal/manual wajib)</td>
+</tr>
+<tr class="even">
+<td>FR-018</td>
+<td>Analytics</td>
+<td>KPI penjualan, pelanggan, active sellers, transaksi, liabilitas,
+refund, payout, fraud alerts</td>
+<td>P1</td>
+</tr>
+<tr class="odd">
+<td>FR-019</td>
+<td>Notification</td>
+<td>Transaksi, status produk, komisi, transfer dan keamanan; opt-in
+&amp; suppression</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>FR-020</td>
+<td>Fraud prevention</td>
+<td>Deteksi duplikat identitas, anomali order/refund, akun/akun bank
+berisiko, abuse rate</td>
+<td>P0 dasar, P1 lanjutan</td>
+</tr>
+<tr class="odd">
+<td>FR-021</td>
+<td>Privacy</td>
+<td>Consent/notice evidence, export/erasure workflow subject to
+retention law, access audit</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-022</td>
+<td>Bulk operation</td>
+<td>Bulk import member/order dari sistem lama dengan dry-run, checksum,
+retry, reconciliation</td>
+<td>P2 jika migrasi diperlukan</td>
+</tr>
+<tr class="odd">
+<td>FR-023</td>
+<td>Voucher</td>
+<td>Pembelian voucher, verifikasi pembayaran, penerbitan voucher unik,
+pencarian status</td>
+<td>P0; penerbitan produksi menunggu legal gate</td>
+</tr>
+<tr class="even">
+<td>FR-024</td>
+<td>Voucher</td>
+<td>Redemption atomik satu voucher satu member; penolakan
+replay/duplikasi</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-025</td>
+<td>Registration</td>
+<td>Daftar mandiri/oleh upline, sponsor default Superadmin, status Aktif
+otomatis usai redeem sah</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>FR-026</td>
+<td>Admin</td>
+<td>Pengaturan sponsor default versi/audit; koreksi sponsor kasus
+terbukti melalui approval</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>FR-027</td>
+<td>Repeat Order</td>
+<td>Tombol Beli Lagi, checkout order baru, histori pembelian ulang,
+pengelompokan order</td>
+<td>P0 untuk perdagangan; penentuan repeat [TBD]</td>
+</tr>
+<tr class="even">
+<td>FR-028</td>
+<td>Repeat Order Commission</td>
+<td>Aturan komisi repeat yang dapat dikonfigurasi dengan versi/tanggal
+efektif, audit, approval dan simulasi</td>
+<td>P0 desain; <strong>perhitungan produksi menunggu legal+finance
+sign-off</strong></td>
+</tr>
+<tr class="odd">
+<td>FR-029</td>
+<td>Repeat Order</td>
+<td>Penanganan retry/webhook, refund/reversal dan rekonsiliasi per order
+item</td>
+<td>P0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aturan-acceptance-contoh">Aturan acceptance contoh</h3>
+<ul>
+<li>Registrasi yang meminta satu identitas untuk dua akun member aktif
+ditangani sesuai kebijakan tertulis, bukan bebas membuat dua posisi
+jaringan.</li>
+<li>Pembayaran order yang menerima webhook yang sama 20 kali hanya
+menghasilkan <strong>satu</strong> konfirmasi pembayaran/jurnal untuk
+satu event bisnis.</li>
+<li>Jaringan 1 juta member dapat dipaginasi dan dicari dengan scope;
+<strong>bukan</strong> memuat satu juta node dalam browser.</li>
+<li>Satu order memiliki campuran SKU fisik/digital; eligibility komisi
+dihitung <strong>per line</strong> berdasarkan klasifikasi dan aturan
+efektif pada saat transaksi, bukan total order secara otomatis.</li>
+<li>Refund parsial tidak menghapus jurnal lama: dibuat jurnal pembalik
+dan koreksi komisi dari event asli.</li>
+<li>Repeat Order menghasilkan <strong>order ID baru</strong> dan tidak
+meminta voucher pendaftaran baru; retry checkout/webhook tidak
+menciptakan order/komisi ganda.</li>
+<li>Perubahan tarif/rule Repeat Order versi baru tidak mengubah
+transaksi lampau. Jika komisi belum disahkan, order tetap selesai tanpa
+posting komisi.</li>
+<li>Member hanya boleh melihat informasi downline yang ditentukan oleh
+kebijakan otorisasi; data pribadi tidak terbuka hanya karena ada
+hubungan sponsor.</li>
+</ul>
+<hr />
+<h2 id="7-arsitektur-yang-disarankan">7. Arsitektur yang disarankan</h2>
+<h3 id="71-prinsip-pilihan">7.1 Prinsip pilihan</h3>
+<p><strong>[FIX A01] Modular monolith dengan worker terpisah; mekanisme
+queue spesifik masih [USULAN A05].</strong> Satu backend dapat menjaga
+transaksi dan konsistensi inti saat domain belum stabil. Proses berat
+seperti kalkulasi komisi, laporan, notifikasi, dan pembentukan read
+model berjalan asinkron. Jika hasil benchmark menunjukkan bottleneck,
+pisahkan layanan spesifik berdasarkan batas domain, bukan memecah semua
+menjadi microservices sejak hari pertama.</p>
+<h3 id="72-diagram-konteks">7.2 Diagram konteks</h3>
+<pre class="mermaid"><code>flowchart TB
+  U[Member / Konsumen / Leader] --&gt; CDN[CDN + WAF + Rate Limit]
+  A[Admin / Finance / Auditor] --&gt; CDN
+  CDN --&gt; WEB[Next.js Web]
+  WEB --&gt; API[NestJS API - Modular Monolith]
+  API --&gt; AUTH[Identity &amp; Authorization]
+  API --&gt; CORE[Membership + Genealogy + Commerce]
+  API --&gt; FIN[Commission + Ledger + Payout]
+  API --&gt; FUL[Fulfillment + Compliance]
+  CORE --&gt; DB[(PostgreSQL - Source of Truth)]
+  FIN --&gt; DB
+  FUL --&gt; DB
+  API -. opsional A05 belum FIX .-&gt; CACHE[(Redis Cache / BullMQ)]
+  DB --&gt; OUTBOX[Transactional Outbox]
+  OUTBOX --&gt; QUEUE[Durable Job / Event Queue]
+  QUEUE --&gt; WORKER[Commission / Projection / Notification Workers]
+  WORKER --&gt; DB
+  WORKER --&gt; EXT[Payment / Bank / Courier / Digital Delivery Providers]
+  API --&gt; OBS[Logs + Metrics + Tracing + Audit]
+  WORKER --&gt; OBS</code></pre>
+<p><strong>Catatan queue [A05 masih USULAN]:</strong> Redis/BullMQ dapat
+dipakai untuk job dengan retry, tetapi event keuangan harus bersumber
+dari transaksi database dan <em>transactional outbox</em>. Jangan
+menjadikan Redis sebagai satu-satunya sumber bukti event finansial. Pola
+konsumsi <em>at-least-once</em> + idempotent handler wajib.</p>
+<h3 id="73-tech-stack-fix-a02a04-a05-usulan-komponen-lainnya-tbd">7.3
+Tech stack [FIX A02–A04; A05 USULAN; komponen lainnya TBD]</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Lapisan</th>
+<th>Kandidat</th>
+<th>Pertimbangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Web [FIX A03]</td>
+<td>Next.js + TypeScript + Tailwind</td>
+<td>SSR/SPA terukur; akses member/admin terpisah</td>
+</tr>
+<tr class="even">
+<td>API [FIX A04]</td>
+<td>NestJS + TypeScript</td>
+<td>Struktur modul kuat, validasi, testing</td>
+</tr>
+<tr class="odd">
+<td>Data transaksi [FIX A02]</td>
+<td>PostgreSQL</td>
+<td>Constraint, ACID, index, partition bila terukur</td>
+</tr>
+<tr class="even">
+<td>Cache / jobs [USULAN A05]</td>
+<td>Redis + BullMQ / setara</td>
+<td>Rate limiting, cache, asynchronous work; durable source di DB</td>
+</tr>
+<tr class="odd">
+<td>Object storage</td>
+<td>S3-compatible</td>
+<td>Bukti produk, dokumen, file digital, signed URL</td>
+</tr>
+<tr class="even">
+<td>Search</td>
+<td>PostgreSQL indexes terlebih dulu; search engine jika benchmark
+butuh</td>
+<td>Hindari layanan tambahan prematur</td>
+</tr>
+<tr class="odd">
+<td>Infra</td>
+<td>Docker + managed DB + private network + CDN/WAF</td>
+<td>Operasi lebih sederhana; IaC disarankan</td>
+</tr>
+<tr class="even">
+<td>Observability</td>
+<td>OpenTelemetry + metrics/alerts/log aggregation</td>
+<td>Korelasi flow order/commission/payout</td>
+</tr>
+<tr class="odd">
+<td>Secrets</td>
+<td>Managed secret vault/KMS</td>
+<td>Rotasi dan enkripsi data sensitif</td>
+</tr>
+<tr class="even">
+<td>CI/CD</td>
+<td>GitHub Actions/setara + migrations + rollback</td>
+<td>Release terkontrol</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-prinsip-konsistensi">7.4 Prinsip konsistensi</h3>
+<ul>
+<li><strong>Strong consistency</strong> untuk penetapan sponsor,
+penebusan voucher, aktivasi member, stok reservasi, status pembayaran
+yang diakui, jurnal ledger dan approval payout.</li>
+<li><strong>Eventual consistency</strong> diperbolehkan untuk counter
+jaringan, dashboard ringkasan, pencarian dan notifikasi; tampilkan waktu
+penyegaran jika tertunda.</li>
+<li>Perubahan logika komisi harus memakai <strong>versi
+efektif</strong>, tidak memodifikasi hasil historis diam-diam.</li>
+<li>Semua proses finansial memakai <em>idempotency key</em> dan
+transaksi database.</li>
+<li>Tidak menganggap menjalankan worker dua kali sebagai sesuatu yang
+mustahil.</li>
+</ul>
+<hr />
+<h2 id="8-desain-domain-dan-erd-konseptual">8. Desain domain dan ERD
+konseptual</h2>
+<h3 id="81-entitas-inti">8.1 Entitas inti</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Domain</th>
+<th>Tabel awal (usulan)</th>
+<th>Constraint penting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity</td>
+<td><code>users</code>, <code>identities</code>,
+<code>auth_sessions</code>, <code>consent_records</code></td>
+<td>Unique normalized login; encrypted sensitive identity</td>
+</tr>
+<tr class="even">
+<td>Member</td>
+<td><code>members</code>, <code>member_status_history</code>,
+<code>member_agreements</code></td>
+<td>Status &amp; agreement version; dedupe legal identity sesuai
+kebijakan</td>
+</tr>
+<tr class="odd">
+<td>Genealogy</td>
+<td><code>sponsor_edges</code>, <code>genealogy_changes</code>,
+<code>genealogy_ancestors</code></td>
+<td>Unique child sponsor; no cycle; correction admin dengan audit;
+ancestor indexes</td>
+</tr>
+<tr class="even">
+<td>Voucher</td>
+<td><code>voucher_products</code>, <code>voucher_orders</code>,
+<code>vouchers</code>, <code>voucher_redemptions</code></td>
+<td>Token hash + unique redemption, payment confirmed, atomic
+transaction, audit</td>
+</tr>
+<tr class="odd">
+<td>Catalog</td>
+<td><code>products</code>, <code>skus</code>,
+<code>sku_legal_reviews</code>, <code>prices</code>,
+<code>inventory_lots</code></td>
+<td>SKU type, eligibility status with legal review/validity</td>
+</tr>
+<tr class="even">
+<td>Commerce</td>
+<td><code>orders</code>, <code>order_items</code>,
+<code>payments</code>, <code>payment_events</code>,
+<code>refunds</code>, <code>shipments</code>,
+<code>digital_entitlements</code></td>
+<td>Immutable order line snapshots; order classification first/repeat
+ditetapkan server; unique provider transaction IDs</td>
+</tr>
+<tr class="odd">
+<td>Commission</td>
+<td><code>marketing_plan_versions</code>, <code>commission_rules</code>,
+<code>repeat_order_commission_configs</code>,
+<code>commission_runs</code>, <code>commission_run_items</code>,
+<code>commission_allocations</code>,
+<code>commission_reversals</code></td>
+<td>Rule snapshots, effective date, audit/approval; unique
+source+beneficiary+rule+period+event type</td>
+</tr>
+<tr class="even">
+<td>Finance</td>
+<td><code>ledger_accounts</code>, <code>journal_entries</code>,
+<code>journal_lines</code>, <code>payout_requests</code>,
+<code>payout_transfers</code>, <code>reconciliations</code></td>
+<td>Balanced double entry; no DELETE/UPDATE posted journal</td>
+</tr>
+<tr class="odd">
+<td>Governance</td>
+<td><code>audit_logs</code>, <code>approval_requests</code>,
+<code>risk_flags</code>, <code>outbox_events</code>,
+<code>integration_inbox</code>, <code>decision_records</code></td>
+<td>Actor/timestamp/reason/trace_id; immutable security audit trail</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-diagram-inti-disederhanakan">8.2 Diagram inti
+(disederhanakan)</h3>
+<pre class="mermaid"><code>erDiagram
+  USERS ||--o| MEMBERS : represents
+  MEMBERS ||--o{ SPONSOR_EDGES : sponsors
+  MEMBERS ||--o{ ORDERS : sells_or_buys
+  ORDERS ||--|{ ORDER_ITEMS : contains
+  SKUS ||--o{ ORDER_ITEMS : sold_as
+  ORDERS ||--o{ PAYMENTS : paid_by
+  ORDER_ITEMS ||--o{ COMMISSION_ALLOCATIONS : source
+  MARKETING_PLAN_VERSIONS ||--o{ COMMISSION_RUNS : governs
+  COMMISSION_RUNS ||--o{ COMMISSION_ALLOCATIONS : produces
+  MEMBERS ||--o{ COMMISSION_ALLOCATIONS : receives
+  COMMISSION_ALLOCATIONS ||--o{ JOURNAL_ENTRIES : recognized_as
+  JOURNAL_ENTRIES ||--|{ JOURNAL_LINES : balanced_by
+  MEMBERS ||--o{ PAYOUT_REQUESTS : requests
+  PAYOUT_REQUESTS ||--o{ PAYOUT_TRANSFERS : executes
+  MEMBERS {
+    uuid id PK
+    uuid user_id FK
+    string status
+    datetime joined_at
+  }
+  SPONSOR_EDGES {
+    uuid child_member_id FK
+    uuid sponsor_member_id FK
+    datetime effective_at
+  }
+  ORDERS {
+    uuid id PK
+    uuid member_id FK
+    string status
+    bigint gross_idr
+  }
+  ORDER_ITEMS {
+    uuid id PK
+    uuid order_id FK
+    uuid sku_id FK
+    bigint line_total_idr
+    string product_type_snapshot
+  }
+  COMMISSION_ALLOCATIONS {
+    uuid id PK
+    uuid order_item_id FK
+    uuid beneficiary_member_id FK
+    uuid plan_version_id FK
+    bigint commission_idr
+  }
+  JOURNAL_ENTRIES {
+    uuid id PK
+    string source_type
+    uuid source_id
+    datetime posted_at
+  }
+  JOURNAL_LINES {
+    uuid id PK
+    uuid entry_id FK
+    uuid account_id FK
+    bigint debit_idr
+    bigint credit_idr
+  }</code></pre>
+<blockquote>
+<p>ERD ini konsep, bukan migration siap jalan. Penentuan tipe id,
+sequence, index, partition, dan penanganan customer non-member dilakukan
+pada detailed design. Untuk skema superbesar, jangan menjalankan
+recursive tree query tanpa batas di setiap request.</p>
+</blockquote>
+<h3 id="83-strategi-genealogy-berskala-besar">8.3 Strategi genealogy
+berskala besar</h3>
+<ol type="1">
+<li><strong>Sponsor relation adalah satu-satunya parent
+jaringan</strong> [FIX]. Tidak ada placement tree terpisah.</li>
+<li>Deduplikasi identitas member secara legal dan privacy-preserving;
+catat sumber pendaftaran serta bukti persetujuan.</li>
+<li>Gunakan <code>member_id</code> stabil; pembacaan pohon memakai
+<strong>pagination/cursor</strong>, kedalaman maksimum per request, dan
+filter yang diizinkan.</li>
+<li>Untuk ancestor lookup, pertimbangkan closure table atau materialized
+ancestor read model. Pilih berdasarkan benchmark dan update frequency;
+jangan memelihara seluruh daftar keturunan tanpa menghitung
+kompleksitasnya.</li>
+<li>Indeks minimal diuji untuk <code>(sponsor_id, member_id)</code>,
+<code>(child_member_id)</code>,
+<code>(ancestor_id, depth, descendant_id)</code>, status dan tanggal
+pendaftaran.</li>
+<li>Dalam proses join, transaksi dan constraint unik harus menjamin
+pembuatan sponsor edge dan redemption voucher atomik saat traffic
+bersamaan.</li>
+<li>Reparenting/pindah sponsor <strong>bukan operasi CRUD
+biasa</strong>: workflow approval, validasi impact, immutable audit dan
+rekalkulasi hanya sesuai kebijakan legal/finance.</li>
+<li>Dashboard statistik besar menggunakan precomputed counters/read
+models dengan penanda <em>last updated</em> dan mekanisme
+rebuild/reconcile.</li>
+</ol>
+<h3 id="84-order-fisik-vs-digital">8.4 Order fisik vs digital</h3>
+<ul>
+<li><strong>Fisik:</strong>
+<code>created -&gt; payment_pending -&gt; paid -&gt; stock_reserved -&gt; packed -&gt; shipped -&gt; delivered</code>,
+ditambah <code>cancel/refund/return</code> sesuai transisi resmi.</li>
+<li><strong>Digital:</strong>
+<code>created -&gt; payment_pending -&gt; paid -&gt; entitlement_pending -&gt; fulfilled</code>,
+dengan akses/revoke/refund. <strong>Tidak otomatis eligible
+komisi.</strong></li>
+<li>Mixed basket memiliki fulfillment terpisah <strong>per order
+item</strong>, bukan status tunggal yang menyebabkan digital dianggap
+terkirim ketika barang fisik belum dikirim.</li>
+<li>Commission source adalah <strong>order item eligible</strong>
+beserta status yang ditentukan marketing plan dan legal; hindari memakai
+total pesanan campuran tanpa filter.</li>
+<li>Semua harga/pajak/atribusi/klasifikasi pada order dibuat sebagai
+snapshot, agar histori tidak berubah saat katalog diperbarui.</li>
+<li><strong>Repeat Order</strong> memakai jalur order, pembayaran,
+fulfillment dan refund yang <strong>sama</strong>. Simpan klasifikasi
+order (<code>first</code>/<code>repeat</code>) serta dasar
+klasifikasinya pada server; aturan definisi repeat masih [TBD].</li>
+</ul>
+<hr />
+<h2 id="9-desain-commission-engine--tanpa-mengarang-formula">9. Desain
+Commission Engine — TANPA mengarang formula</h2>
+<h3 id="91-komponen-yang-boleh-dibangun-dulu">9.1 Komponen yang boleh
+dibangun dulu</h3>
+<ol type="1">
+<li><strong>Plan registry:</strong> <code>plan_id</code>,
+<code>version</code>, <code>effective_from/to</code>, approvers,
+document hash, status (<code>draft/approved/retired</code>).</li>
+<li><strong>Input adapter:</strong> hanya mengambil
+<code>eligible_sale_event</code> dari transaksi valid, approved SKU, dan
+sumber penjualan yang diperbolehkan.</li>
+<li><strong>Qualification snapshots:</strong> menyimpan
+rank/status/periode/jaringan pada saat evaluasi, setelah aturan resmi
+ditetapkan.</li>
+<li><strong>Simulation sandbox:</strong> menerima contoh jaringan +
+order + aturan <strong>dari dokumen resmi</strong> dan mengembalikan
+rincian hitungan (belum boleh produksi sebelum rule disetujui).</li>
+<li><strong>Deterministic calculation run:</strong> ID, rentang periode,
+hash input, versi aturan, hasil rincian, status review dan
+approval.</li>
+<li><strong>Attribution/reversal:</strong> tiap alokasi terhubung ke
+order line, beneficiary, rule version, sumber peristiwa, dan reversal
+bila batal.</li>
+<li><strong>Finance posting:</strong> hanya komisi approved diposting ke
+jurnal kewajiban; jangan langsung menambah kolom
+<code>wallet_balance</code>.</li>
+<li><strong>Repeat Order rule registry:</strong> aturan repeat
+dikonfigurasi dan disetujui sebagai versi efektif; mendukung override
+per SKU/kategori <strong>jika ditetapkan</strong>. Sistem tidak mengisi
+tarif default, dan memperlakukan order tanpa aturan resmi sebagai
+non-accrual.</li>
+</ol>
+<h3 id="92-data-contract-contoh-bukan-formula-bonus">9.2 Data contract
+contoh (bukan formula bonus)</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;event_id&quot;</span><span class="fu">:</span> <span class="st">&quot;uuid&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;event_type&quot;</span><span class="fu">:</span> <span class="st">&quot;sale.eligible.confirmed&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;order_id&quot;</span><span class="fu">:</span> <span class="st">&quot;uuid&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;order_item_id&quot;</span><span class="fu">:</span> <span class="st">&quot;uuid&quot;</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;seller_member_id&quot;</span><span class="fu">:</span> <span class="st">&quot;uuid&quot;</span><span class="fu">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;sku_id&quot;</span><span class="fu">:</span> <span class="st">&quot;uuid&quot;</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;product_type&quot;</span><span class="fu">:</span> <span class="st">&quot;physical_or_reviewed_digital&quot;</span><span class="fu">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;legal_review_id&quot;</span><span class="fu">:</span> <span class="st">&quot;uuid&quot;</span><span class="fu">,</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;eligible_amount_idr&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;recognized_at&quot;</span><span class="fu">:</span> <span class="st">&quot;ISO-8601&quot;</span><span class="fu">,</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;idempotency_key&quot;</span><span class="fu">:</span> <span class="st">&quot;unique-business-key&quot;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>eligible_amount_idr: 0</code> di sini <strong>hanya placeholder
+skema</strong>, bukan tarif/persentase bonus. Definisi basis komisi
+<strong>[TBD]</strong>.</p>
+<h3
+id="93-daftar-keputusan-kompensasi-yang-harus-diisi-sebelum-engine-produksi">9.3
+Daftar keputusan kompensasi yang harus diisi sebelum engine
+produksi</h3>
+<ul>
+<li>Komponen hybrid apa saja? Gunakan sponsor tree tunggal [FIX]; jenis
+bonus hybrid masih [TBD].</li>
+<li>Jenis komisi yang sah dan <strong>berasal dari penjualan
+barang</strong> mana?</li>
+<li>Rumus masing-masing bonus, variabel, pembulatan, cap, maksimum
+liability, budget/margin, pajak.</li>
+<li>Level/kedalaman, volume pribadi/jaringan, rank, syarat aktif,
+carry-over, periode, cut-off, timezone.</li>
+<li>Sumber transaksi yang sah, kapan diakui, apa yang terjadi jika
+retur, chargeback, atau member berubah status.</li>
+<li><strong>Repeat Order:</strong> definisi order ulang, SKU yang
+memenuhi syarat, siapa penerima komisi, jumlah/nilai/persentase, batas
+level, cara menghitung, sumber margin, tanggal efektif dan approval;
+semuanya <strong>[TBD]</strong>.</li>
+<li>Apakah perhitungan komisi direvisi retroaktif ketika marketing plan
+berganti? Default: <strong>tidak</strong>, kecuali ketentuan resmi dan
+prosedur koreksi ditetapkan.</li>
+</ul>
+<h3 id="94-invarian-wajib">9.4 Invarian wajib</h3>
+<ul>
+<li>Tidak ada komisi dari <code>member_registered</code> atau
+<code>registration_fee_paid</code>.</li>
+<li>Tidak ada komisi tanpa penjualan barang yang terbukti sah/eligible
+menurut penilaian legal dan plan resmi.</li>
+<li>Satu sumber event tidak menghasilkan alokasi duplikat akibat
+retry.</li>
+<li>Alokasi yang diposting tidak dihapus; pembatalan memakai
+reversal.</li>
+<li>Total alokasi dan total jurnal harus dapat direkonsiliasi per
+run/order/period.</li>
+<li>Simulasi pada input dan rule version identik menghasilkan output
+identik.</li>
+</ul>
+<hr />
+<h2 id="10-finance-ledger-dan-payout">10. Finance, ledger, dan
+payout</h2>
+<h3 id="101-model-finansial">10.1 Model finansial</h3>
+<ul>
+<li><strong>Double-entry ledger</strong>, nilai IDR integer, satu
+posting terdiri atas minimal dua journal lines dan total debit =
+kredit.</li>
+<li>Ledger mengakui <strong>kewajiban komisi perusahaan</strong>, bukan
+menyediakan saldo uang elektronik yang dapat dibelanjakan, di-top-up,
+atau ditransfer antarmember.</li>
+<li><code>commission_pending</code>, <code>commission_approved</code>,
+<code>payout_reserved</code>, <code>payout_settled</code>,
+<code>reversal/adjustment</code> adalah status operasional; jurnal
+akuntansinya ditentukan finance.</li>
+<li>Jangan mengubah nominal jurnal yang sudah posted, dan jangan
+mengandalkan update langsung saldo member.</li>
+<li>Payout wajib maker-checker, rekening terverifikasi, provider
+idempotency key, status transfer asinkron, penanganan
+gagal/timeout/unknown, dan rekonsiliasi bank.</li>
+</ul>
+<h3 id="102-state-machine-payout-usulan--kondisi-nominal-tetap-tbd">10.2
+State machine payout [USULAN — kondisi nominal tetap TBD]</h3>
+<pre class="text"><code>requested -&gt; validating -&gt; awaiting_approval -&gt; approved -&gt; submitted
+          -&gt; settled
+          -&gt; failed_retryable / failed_final / disputed
+requested / awaiting_approval -&gt; rejected / cancelled</code></pre>
+<p><code>submitted</code> <strong>bukan</strong> berarti uang sudah
+diterima. <code>settled</code> hanya setelah konfirmasi yang dapat
+direkonsiliasi. Pada status tidak pasti, <strong>jangan</strong> membuat
+transfer baru dengan key berbeda sebelum investigasi.</p>
+<hr />
+<h2
+id="11-security--anti-fraud-plan--fix-d01d07-detail-implementasi-tbd">11.
+Security &amp; Anti-Fraud Plan — [FIX D01–D07; detail implementasi
+TBD]</h2>
+<p><strong>Tujuan [FIX]:</strong> lindungi dari bug, serangan eksternal,
+manipulasi jaringan/voucher/komisi/pembayaran, penyalahgunaan admin, dan
+hilangnya data. <strong>Tidak ada klaim 100% anti-hacker</strong>;
+risiko dikurangi melalui pencegahan, deteksi, respons, dan verifikasi
+berkala. Semua kontrol penting harus dibangun <strong>sebelum</strong>
+memproses uang atau data pribadi asli.</p>
+<h3 id="111-peta-ancaman--kontrol-minimum">11.1 Peta ancaman → kontrol
+minimum</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Risiko</th>
+<th>Kontrol wajib yang direncanakan</th>
+<th>Prioritas</th>
+<th>Bukti lulus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bug mengubah status akun/uang</td>
+<td>Validation, unit/integration/regression, state-machine tests, DB
+constraints, transaction</td>
+<td>P0</td>
+<td>Test status, data integrity dan jalur gagal lulus</td>
+</tr>
+<tr class="even">
+<td>Login dibobol/brute force</td>
+<td>Password hash kuat (Argon2id atau ekuivalen yang dikaji), MFA untuk
+admin/finance, rate limit, deteksi login anomali</td>
+<td>P0</td>
+<td>Tes brute force, MFA bypass, reset password dan session
+invalidation</td>
+</tr>
+<tr class="odd">
+<td>Member membaca data member lain</td>
+<td>Deny-by-default; RBAC/record ownership pada <strong>setiap</strong>
+API/query, bukan sekadar tombol disembunyikan</td>
+<td>P0</td>
+<td>Horizontal/vertical authorization tests lulus</td>
+</tr>
+<tr class="even">
+<td>Voucher ditebak/dicuri/dipakai ganda</td>
+<td>Token voucher acak berentropi tinggi, verifier hash, tidak dicatat
+mentah; validasi pembayaran dan unique redemption dalam satu DB
+transaction</td>
+<td>P0</td>
+<td>100 request paralel terhadap satu voucher menghasilkan paling banyak
+1 redemption</td>
+</tr>
+<tr class="odd">
+<td>Sponsor default / upline dimanipulasi</td>
+<td>Sponsor ditentukan server; konfigurasi default hanya Superadmin;
+koreksi sponsor melalui workflow beralasan, bukti, dan audit</td>
+<td>P0</td>
+<td>Request palsu sponsor/placement ditolak; audit dapat ditelusuri</td>
+</tr>
+<tr class="even">
+<td>Manipulasi nominal/komisi repeat</td>
+<td>Jangan percaya <code>price</code>, <code>commission</code>,
+<code>rank</code>, <code>sponsor_id</code>, <code>is_repeat</code> dari
+browser; server ambil harga dan versi aturan yang sudah diapprove</td>
+<td>P0</td>
+<td>Tamper request tidak mengubah hitungan atau histori</td>
+</tr>
+<tr class="odd">
+<td>Admin menyalahgunakan wewenang</td>
+<td>Least privilege, MFA/step-up auth, maker-checker untuk aksi
+sensitif, audit append-only, alert atas perubahan berisiko</td>
+<td>P0</td>
+<td>Maker tidak bisa menyetujui sendiri; audit tak bisa diedit lewat
+UI</td>
+</tr>
+<tr class="even">
+<td>Webhook payment palsu/berulang</td>
+<td>Verifikasi signature sesuai provider, cek sumber event dan status
+sah, inbox deduplication dan idempotency</td>
+<td>P0</td>
+<td>Event palsu ditolak, duplikat tidak menghasilkan paid/komisi
+ganda</td>
+</tr>
+<tr class="odd">
+<td>Transfer payout ganda</td>
+<td>Unique idempotency key, status <code>unknown</code> tidak di-retry
+sembarangan, rekening tervalidasi, rekonsiliasi provider</td>
+<td>P0</td>
+<td>Timeout &amp; callback ganda menghasilkan paling banyak 1 transfer
+sah</td>
+</tr>
+<tr class="even">
+<td>SQL injection / XSS / CSRF / SSRF / upload berbahaya</td>
+<td>Query terparameterisasi, output encoding, validasi request, CSRF
+defense sesuai session, URL allowlist, upload isolation</td>
+<td>P0</td>
+<td>Tes otomatis + pemeriksaan keamanan staging</td>
+</tr>
+<tr class="odd">
+<td>Paket/dependensi berbahaya atau secret bocor</td>
+<td>Lockfile, dependency/SCA scan, secret scan di CI, secret manager,
+rotasi, akses minimal</td>
+<td>P0</td>
+<td>Pipeline gagal jika temuan kritis atau kunci tercecer</td>
+</tr>
+<tr class="even">
+<td>Kebocoran PII/rekening</td>
+<td>Enkripsi HTTPS/TLS &amp; backup, field-level protection, minimisasi
+data, masking, audit ekspor, retensi sesuai kebijakan</td>
+<td>P0</td>
+<td>Tes akses/ekspor data dan kebijakan log lulus</td>
+</tr>
+<tr class="odd">
+<td>Serangan traffic / downtime / kehilangan data</td>
+<td>WAF/rate limit, queue backpressure, monitoring, backup terenkripsi,
+<strong>uji restore</strong> rutin, runbook insiden</td>
+<td>P0</td>
+<td>Restore drill, alert test, dan load test dengan hasil
+terdokumentasi</td>
+</tr>
+<tr class="even">
+<td>Fraud yang sulit dideteksi</td>
+<td>Risk flags, monitoring pola redemption/refund/rekening/komisi,
+manual review; tidak memblokir otomatis tanpa aturan</td>
+<td>P1</td>
+<td>Simulasi pola anomali memunculkan alert/antrean review</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-security-rules-yang-harus-ditaati-codex">11.2 Security rules
+yang harus ditaati Codex</h3>
+<ol type="1">
+<li><strong>Backend adalah sumber kebenaran.</strong> Browser tidak
+boleh menentukan sponsor, harga, aktivasi, kelayakan SKU, komisi,
+payout, atau hak akses.</li>
+<li><strong>Semua operasi sensitif memakai transaksi DB dan constraint
+unik.</strong> Kegagalan di tengah proses harus rollback bersih; retry
+menggunakan idempotency key.</li>
+<li><strong>Keamanan level object:</strong>
+<code>GET /members/{id}</code>, order, voucher, ledger, payout, dan
+genealogy memeriksa siapa peminta + hak pada record tersebut (antisipasi
+IDOR/BOLA).</li>
+<li><strong>Anti-fraud keuangan:</strong> jangan edit saldo atau jurnal
+posted; reversal = transaksi baru yang diaudit; komisi tanpa formula
+legal approved tidak dihitung.</li>
+<li><strong>Anti-manipulasi voucher:</strong> kode voucher bukan
+<code>HPxxx</code>; kode voucher rahasia, sekali pakai; tampilkan hanya
+kepada pihak berhak dan jangan mengembalikan token mentah ke
+log/error.</li>
+<li><strong>Role sensitif:</strong> MFA Superadmin/Finance; otorisasi
+ulang sebelum ubah sponsor default, rekening, plan komisi, payout, dan
+koreksi genealogy.</li>
+<li><strong>Rahasia:</strong> kredensial payment gateway/DB/SMTP, API
+key, dan password <strong>tidak</strong> ditulis di repository,
+frontend, screenshot, log, atau file yang dibagikan.</li>
+<li><strong>Security logging:</strong> catat actor, aksi, target, waktu,
+alasan, hasil, versi perubahan, correlation ID; minimalkan PII; arsip
+log dengan proteksi dari perubahan/penghapusan oleh pelaku yang
+diaudit.</li>
+<li><strong>Secure defaults:</strong> permission ditolak kecuali jelas
+diizinkan; konfigurasi debug off di produksi, security headers, cookie
+aman, CORS ketat, TLS, least privilege database.</li>
+<li><strong>Perubahan kecil dan dapat dites:</strong> jangan menambah
+framework keamanan yang tidak perlu; gunakan dukungan native
+framework/library yang terawat, dan review ancaman setiap fitur
+baru.</li>
+</ol>
+<h3 id="113-implementasi-bertahap-urut-kerja--jangan-loncat">11.3
+Implementasi bertahap (urut kerja — jangan loncat)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tahap</th>
+<th>Dikerjakan</th>
+<th>Hasil yang wajib dicek</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S0 — Desain keamanan</td>
+<td>Founder setujui risk tolerance; engineer buat role matrix, daftar
+data sensitif, diagram alur uang, threat model</td>
+<td>Semua jalur voucher → aktivasi → order → komisi → payout tertulis;
+owner jelas</td>
+<td>Sebelum coding fitur uang</td>
+</tr>
+<tr class="even">
+<td>S1 — Fondasi proyek</td>
+<td>Codex/developer pasang type-check, lint, unit test runner, CI,
+secret/dependency scanning, pengaturan environment aman</td>
+<td>Pull request gagal jika test/lint/secret scan bermasalah</td>
+<td>Sebelum merge ke branch utama</td>
+</tr>
+<tr class="odd">
+<td>S2 — Auth dan authorization</td>
+<td>Backend enforce ownership, role matrix, MFA admin, session security,
+rate limit</td>
+<td>Tes akses antar-member, antar-role, dan login abuse lulus</td>
+<td>Sebelum anggota asli masuk</td>
+</tr>
+<tr class="even">
+<td>S3 — Anti-manipulasi bisnis</td>
+<td>DB transaction/unique constraint, voucher redeem atomic, sponsor
+server-side, payment verified, config komisi versioned,
+maker-checker</td>
+<td>Semua skenario konkurensi/forged request/refund/retry lulus</td>
+<td>Sebelum transaksi riil</td>
+</tr>
+<tr class="odd">
+<td>S4 — Monitoring dan recovery</td>
+<td>Structured audit, alert, encrypted backup, restore test, incident
+runbook, release rollback</td>
+<td>Bukti log, alert test, restore drill, prosedur tanggap insiden</td>
+<td>Sebelum pilot berbayar</td>
+</tr>
+<tr class="even">
+<td>S5 — Audit eksternal dan scale</td>
+<td>Review kode, DAST staging, pentest independen, synthetic load test
+1M+ member, perbaiki temuan</td>
+<td>Tidak ada temuan Critical/High yang belum ditangani atau ditetapkan
+NO-GO</td>
+<td>Sebelum ekspansi/produksi penuh</td>
+</tr>
+</tbody>
+</table>
+<h3 id="114-pipeline-coding-aman-minimal-tapi-wajib">11.4 Pipeline
+coding aman (minimal tapi wajib)</h3>
+<ul>
+<li><strong>Setiap perubahan kode:</strong> formatter/linter, TypeScript
+strict check, unit test, integration test yang relevan, secret scan dan
+dependency vulnerability scan; review perubahan sensitif.</li>
+<li><strong>Saat PR menyentuh auth/finance/voucher/sponsor:</strong>
+tambah negative/security tests dan skenario paralel/retry. CI tidak
+otomatis membuktikan sistem aman.</li>
+<li><strong>Sebelum staging → produksi:</strong> migration test,
+rollback plan, backup yang bisa dipulihkan, permission check, log
+redaction, DAST, review konfigurasi lingkungan dan pentest independen
+untuk layanan finansial.</li>
+<li><strong>Release gate:</strong> jangan rilis kalau ada critical/high
+security findings yang belum diperbaiki, uang bisa terposting dua kali,
+RBAC bisa dilewati, atau backup belum diuji. Status test harus
+dinyatakan jujur: <code>Lulus / Gagal / Belum dijalankan</code>.</li>
+</ul>
+<h3 id="115-monitoring--respons-insiden">11.5 Monitoring &amp; respons
+insiden</h3>
+<ul>
+<li><strong>Alert minimum:</strong> lonjakan gagal login, percobaan
+redeem voucher berulang, perubahan sponsor default, koreksi genealogy,
+approval komisi, perubahan rekening, payment webhook invalid, payout
+anomali, ledger imbalance, error rate melonjak, dan backup gagal.</li>
+<li><strong>Respons:</strong> deteksi → batasi dampak (mis. nonaktifkan
+endpoint payout sementara) → simpan bukti → investigasi → pulihkan →
+rekonsiliasi transaksi → evaluasi dan tambal penyebab. Hindari menghapus
+log atau mengubah ledger historis.</li>
+<li><strong>Akses darurat:</strong> tetapkan siapa boleh membekukan
+pembayaran/registrasi, prosedur <em>break-glass</em> berjangka,
+pencatatan serta review setelah insiden; nama pemegang wewenang
+[TBD].</li>
+</ul>
+<h3 id="116-security-acceptance-tests-tambahan-belum-dijalankan">11.6
+Security acceptance tests tambahan (belum dijalankan)</h3>
+<ul>
+<li><strong>SEC-001:</strong> member A mengubah ID URL/API untuk
+data/order milik B → ditolak tanpa bocor data.</li>
+<li><strong>SEC-002:</strong> akun non-admin memanggil API pengubahan
+sponsor default/komisi → ditolak.</li>
+<li><strong>SEC-003:</strong> dua registrasi tebus voucher sama
+bersamaan → maksimal satu sukses dan tidak ada akun parsial.</li>
+<li><strong>SEC-004:</strong> browser mengubah
+harga/poin/komisi/sponsor/flag repeat → diabaikan/ditolak server.</li>
+<li><strong>SEC-005:</strong> webhook palsu dan event replay →
+pembayaran dan komisi tidak berubah.</li>
+<li><strong>SEC-006:</strong> maker mencoba approve komisi/payout
+miliknya sendiri → ditolak.</li>
+<li><strong>SEC-007:</strong> perubahan aturan komisi tidak mengubah
+histori transaksi lama.</li>
+<li><strong>SEC-008:</strong> password reset, logout semua perangkat,
+MFA admin, dan session expiry tidak bisa dibypass.</li>
+<li><strong>SEC-009:</strong> data PII/secret/voucher tidak bocor di
+API, log, ekspor, atau pesan error.</li>
+<li><strong>SEC-010:</strong> backup terenkripsi benar-benar dapat
+di-restore, ledger dan dedupe tetap konsisten.</li>
+<li><strong>SEC-011:</strong> kegagalan server/timeout sebelum transaksi
+selesai tidak menghasilkan voucher ganda/komisi ganda.</li>
+<li><strong>SEC-012:</strong> audit log admin/finance tidak bisa
+diubah/hapus oleh user aplikasi, alert terpicu untuk aktivitas
+abnormal.</li>
+</ul>
+<h3 id="117-referensi-teknis-verifikasi-per-rilis">11.7 Referensi teknis
+(verifikasi per rilis)</h3>
+<ul>
+<li><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">OWASP
+Top 10:2025</a> — kategori ancaman web.</li>
+<li><a href="https://asvs.owasp.org/">OWASP ASVS 5.0.0</a> — checklist
+keamanan aplikasi versi stabil.</li>
+<li><a href="https://owasp.org/projects/api-security-project">OWASP API
+Security Top 10 (2023)</a> — ancaman API khususnya BOLA/IDOR.</li>
+</ul>
+<p><strong>Catatan eksekusi:</strong> bagian ini adalah <strong>rencana
+desain, bukan laporan keamanan atau hasil pentest</strong>. Kelayakan
+kontrol dan ancaman terbaru wajib diuji ulang saat implementasi dan
+sebelum rilis.</p>
+<hr />
+<h2 id="12-rancangan-kapasitas-1-juta-member">12. Rancangan kapasitas
+&gt;1 juta member</h2>
+<h3 id="121-bedakan-4-metrik">12.1 Bedakan 4 metrik</h3>
+<ol type="1">
+<li><strong>Registered members:</strong> total entitas member, target
+&gt;1.000.000.</li>
+<li><strong>Monthly/daily active users:</strong> belum diketahui.</li>
+<li><strong>Peak concurrent sessions / requests per second:</strong>
+belum diketahui.</li>
+<li><strong>Orders/day, commission events/day, payout
+transfers/day:</strong> belum diketahui.</li>
+</ol>
+<p><strong>Jangan</strong> menghitung kapasitas server dari total member
+terdaftar saja. Buat <em>workload model</em> sesudah marketing/sales
+forecast disetujui.</p>
+<h3 id="122-langkah-desain-skala-yang-masuk-akal">12.2 Langkah desain
+skala yang masuk akal</h3>
+<ul>
+<li>Stateless web/API di belakang load balancer dan autoscaling
+berdasarkan latency/CPU/queue depth.</li>
+<li>CDN/WAF untuk konten statis dan cache aman; hindari cache informasi
+pribadi secara publik.</li>
+<li>Index dan query plan untuk lookup sponsor/ancestor, order/member
+scoped, pencarian, dan laporan.</li>
+<li>Bounded pagination/cursor; cache short-lived untuk read model, dan
+precompute ringkasan jaringan.</li>
+<li>Payment/order posting pada database transaksional dengan failover;
+read replica untuk laporan hanya jika kebutuhan terukur.</li>
+<li>Partitioning besar berdasarkan pola akses nyata pada tabel
+append-only seperti audit, order events, ledger lines;
+<strong>bukan</strong> mempartisi semua tabel secara refleks.</li>
+<li>Queue/backpressure untuk komisi, laporan, notifikasi; retry dengan
+jitter, dead-letter queue, dan runbook.</li>
+<li>Arsip data, retention &amp; purge process yang menjaga kewajiban
+audit dan perpajakan.</li>
+<li>Simulasikan dataset &gt;1 juta identitas <strong>sintetis</strong>,
+bentuk jaringan skewed (leader besar), uniform, deep, dan worst-case;
+tidak memakai data pribadi sungguhan.</li>
+</ul>
+<h3
+id="123-contoh-kriteria-performa-yang-harus-dikonfirmasi-usulan-bukan-janji">12.3
+Contoh kriteria performa yang harus dikonfirmasi [USULAN, bukan
+janji]</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Workload</th>
+<th>SLO/target awal untuk diuji</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dashboard transaksi member (read)</td>
+<td>p95 &lt;= 500 ms pada profil beban yang disepakati</td>
+<td>[TBD workload]</td>
+</tr>
+<tr class="even">
+<td>Pencarian member scoped, indexed</td>
+<td>p95 &lt;= 500 ms</td>
+<td>[TBD workload]</td>
+</tr>
+<tr class="odd">
+<td>Halaman jaringan satu level</td>
+<td>50–100 node per page; tidak memuat semua keturunan</td>
+<td>[USULAN]</td>
+</tr>
+<tr class="even">
+<td>Order/payment core</td>
+<td>Tidak boleh ada duplikasi order paid/jurnal pada retry</td>
+<td>[P0 invariant]</td>
+</tr>
+<tr class="odd">
+<td>Commission runs</td>
+<td>Selesai dalam window bisnis yang disepakati, tanpa alokasi
+duplikat</td>
+<td>[TBD window]</td>
+</tr>
+<tr class="even">
+<td>Availability</td>
+<td>SLO produksi awal kandidat 99,9%; disesuaikan biaya &amp;
+risiko</td>
+<td>[TBD]</td>
+</tr>
+<tr class="odd">
+<td>RPO / RTO</td>
+<td>Diusulkan &lt;=15 menit / &lt;=4 jam; <strong>belum
+dijanjikan</strong></td>
+<td>[TBD]</td>
+</tr>
+<tr class="even">
+<td>Benchmark volume</td>
+<td>Seed 1.000.000+ member sintetis, stress traffic &amp; chaos
+tests</td>
+<td>[P0 sebelum scale claim]</td>
+</tr>
+</tbody>
+</table>
+<p>Data generator harus menguji skenario jaringan tidak seimbang, leader
+dengan ratusan ribu keturunan, banyak komisi saat event promosi, dan
+proses pembayaran saat provider gagal. Hasil pengujian wajib mengungkap
+hardware, data size, mix traffic, concurrency, query p95/p99, error
+rate, queue lag, dan biaya.</p>
+<hr />
+<h2 id="13-rancangan-api-kontrak-tingkat-tinggi">13. Rancangan API
+(kontrak tingkat tinggi)</h2>
+<p>Semua endpoint memerlukan otorisasi dan scope kecuali
+katalog/registrasi publik yang memang disetujui. Versi <code>/v1</code>
+adalah usulan.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Aksi</th>
+<th>Contoh endpoint</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Registrasi/login</td>
+<td><code>POST /v1/auth/register</code>,
+<code>POST /v1/auth/login</code></td>
+<td>abuse prevention + verifikasi</td>
+</tr>
+<tr class="even">
+<td>Daftar member</td>
+<td><code>GET /v1/members/me</code></td>
+<td>PII sesuai kebijakan</td>
+</tr>
+<tr class="odd">
+<td>Aktivasi saat registrasi</td>
+<td><code>POST /v1/membership/register-with-voucher</code></td>
+<td>Sponsor valid/default, pembayaran voucher sah, atomic redeem -&gt;
+Aktif</td>
+</tr>
+<tr class="even">
+<td>Lihat jaringan</td>
+<td><code>GET /v1/genealogy/children?cursor=...</code></td>
+<td>pagination &amp; authorization</td>
+</tr>
+<tr class="odd">
+<td>Beli voucher</td>
+<td><code>POST /v1/voucher-orders</code></td>
+<td>Payment verification sebelum voucher available</td>
+</tr>
+<tr class="even">
+<td>Beli lagi</td>
+<td><code>POST /v1/orders/reorder</code></td>
+<td>Membuat order baru dari pilihan item historis; validasi
+harga/stok/izin ulang; idempotency</td>
+</tr>
+<tr class="odd">
+<td>Konfigurasi komisi repeat</td>
+<td><code>POST /v1/admin/repeat-commission-configs</code></td>
+<td>Draft proposal; versi/otorisasi/audit; tidak otomatis mengaktifkan
+komisi</td>
+</tr>
+<tr class="even">
+<td>Aktifkan versi komisi repeat</td>
+<td><code>POST /v1/admin/repeat-commission-configs/{id}/approve</code></td>
+<td>Finance+legal approval, aturan efektif, maker-checker</td>
+</tr>
+<tr class="odd">
+<td>Sponsor default</td>
+<td><code>PUT /v1/superadmin/settings/default-sponsor</code></td>
+<td>Superadmin saja; berlaku hanya ke registrasi baru</td>
+</tr>
+<tr class="even">
+<td>Cari ancestor</td>
+<td><code>GET /v1/genealogy/ancestors?depth=...</code></td>
+<td>bounded query</td>
+</tr>
+<tr class="odd">
+<td>Katalog</td>
+<td><code>GET /v1/catalog/products</code></td>
+<td>informasi produk dan klasifikasi legal</td>
+</tr>
+<tr class="even">
+<td>Order</td>
+<td><code>POST /v1/orders</code></td>
+<td>idempotency key client</td>
+</tr>
+<tr class="odd">
+<td>Pembayaran</td>
+<td><code>POST /v1/payments/provider-webhook</code></td>
+<td>signature, replay protection, inbox dedupe</td>
+</tr>
+<tr class="even">
+<td>Fulfillment</td>
+<td><code>GET /v1/orders/{id}/fulfillment</code></td>
+<td>itemized status</td>
+</tr>
+<tr class="odd">
+<td>Komisi member</td>
+<td><code>GET /v1/commissions/me</code></td>
+<td>sumber dan plan version</td>
+</tr>
+<tr class="even">
+<td>Simulasi admin</td>
+<td><code>POST /v1/admin/commission-simulations</code></td>
+<td><strong>sandbox only</strong> sebelum sign-off</td>
+</tr>
+<tr class="odd">
+<td>Approve run</td>
+<td><code>POST /v1/admin/commission-runs/{id}/approve</code></td>
+<td>maker-checker</td>
+</tr>
+<tr class="even">
+<td>Pengajuan payout</td>
+<td><code>POST /v1/payout-requests</code></td>
+<td>step-up auth dan policy</td>
+</tr>
+<tr class="odd">
+<td>Approval payout</td>
+<td><code>POST /v1/admin/payout-requests/{id}/approve</code></td>
+<td>role dan separation of duties</td>
+</tr>
+<tr class="even">
+<td>Audit pencarian</td>
+<td><code>GET /v1/admin/audit-events</code></td>
+<td>scoped, retention, export controls</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Operasional API:</strong> OpenAPI schema, request validation,
+request-id/trace-id, versioned error contract, pagination, audit trail,
+consumer-driven contract tests untuk provider eksternal.</p>
+<hr />
+<h2 id="14-definisi-mvp-dan-acceptance-gates">14. Definisi MVP dan
+acceptance gates</h2>
+<h3 id="141-mvp-yang-aman-untuk-pilot-bukan-otomatis-seluruh-1m">14.1
+MVP yang aman untuk pilot (bukan otomatis seluruh 1M)</h3>
+<p><strong>MVP-0 — Dokumen dan sandbox (boleh dimulai
+sekarang):</strong></p>
+<ul>
+<li>Spesifikasi bisnis, legal SKU, versi marketing plan, proses
+registrasi, SOP refund/payout, dan contoh perhitungan resmi.</li>
+<li>Prototipe UI statis, diagram arsitektur/ERD, test data sintetis,
+simulation sandbox.</li>
+<li>Legal review dan threat model.</li>
+</ul>
+<p><strong>MVP-1 — Pilot operasional terkontrol (setelah sign-off yang
+relevan):</strong></p>
+<ul>
+<li>Identity, membership, verified unique seller identity, sponsor
+genealogy.</li>
+<li>Produk <strong>fisik yang jelas legalitasnya</strong>, katalog,
+order/payment, invoice, fulfillment dan refund.</li>
+<li><strong>Repeat Order:</strong> pembelian ulang melalui order engine
+yang sama, histori pesanan dan penandaan repeat, refund dan
+anti-duplikasi. Komisi repeat hanya setelah parameter resmi dan legal
+gate disetujui.</li>
+<li>Produk digital <strong>hanya</strong> sesuai hasil klasifikasi
+legal; opsional menunda digital dari pilot bila belum jelas.</li>
+<li>Commission engine dengan rule version <strong>hanya sesudah dokumen
+resmi</strong> dan simulasi disetujui; jika belum, jalankan read-only
+sandbox, <strong>tanpa accrual/payout komisi</strong>.</li>
+<li>Ledger, payout maker-checker, reporting dan reconciliation setelah
+aturan finance disetujui.</li>
+<li>Admin, audit, support minimal, security baseline, monitoring,
+backup/restore test.</li>
+</ul>
+<p><strong>MVP-2 — Penskalaan dan ekspansi:</strong></p>
+<ul>
+<li>Read models/counters genealogy, optimized queries, peak campaign
+jobs, fraud advanced, self-service support, provider redundancy, DR
+drills, load optimization.</li>
+</ul>
+<h3 id="142-definition-of-ready-dor-untuk-fitur-finansial">14.2
+Definition of Ready (DoR) untuk fitur finansial</h3>
+<ul>
+<li>Ada dokumen kebijakan versi dan tanggal efektif.</li>
+<li>Ada hasil legal untuk SKU/jenis transaksi.</li>
+<li>Ada contoh kasus input-output beserta kalkulasi manual dan edge
+cases disetujui Finance.</li>
+<li>Ada alur reversal/chargeback, kontrol approval dan
+rekonsiliasi.</li>
+<li>Ada migration strategy, observability, security review, dan
+regression tests.</li>
+</ul>
+<h3 id="143-definition-of-done-dod-untuk-production">14.3 Definition of
+Done (DoD) untuk production</h3>
+<ul>
+<li>Functional acceptance dan API contract tests lulus.</li>
+<li>Permission tests (IDOR, vertical/horizontal privilege) lulus.</li>
+<li>Idempotency/retry/refund/reversal/ledger reconciliation lulus.</li>
+<li>Audit trace per komisi dan transfer dapat dilihat.</li>
+<li>Backup berhasil <strong>dipulihkan</strong> pada lingkungan
+test.</li>
+<li>Load test pada workload yang disepakati dan SLO disetujui.</li>
+<li>Runbook on-call, incident, payout exceptions, reconciliation,
+rollback tersedia.</li>
+<li>Sign-off: Product Owner, Legal, Finance, Security, Engineering.</li>
+</ul>
+<h3 id="144-kriteria-stopgo-produksi">14.4 Kriteria stop/go
+produksi</h3>
+<p><strong>NO-GO jika:</strong> keamanan belum lulus gate S1–S5 sesuai
+fase; ada celah Critical/High yang belum ditangani; auth/otorisasi bisa
+dilewati; voucher/komisi/payout bisa dimanipulasi; atau backup tidak
+berhasil dipulihkan. Juga NO-GO jika marketing plan belum disetujui;
+klasifikasi digital belum jelas tetapi komisi digital hidup; ada komisi
+dari pendaftaran; jurnal tidak seimbang; transfer bisa ganda; pembayaran
+tidak direkonsiliasi; ada celah akses data jaringan; refund tidak bisa
+membalik komisi; atau kewajiban izin/privasi yang berlaku belum
+dipenuhi.</p>
+<hr />
+<h2 id="15-rencana-qa-dan-simulasi-wajib">15. Rencana QA dan simulasi
+wajib</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Case ID</th>
+<th>Skenario</th>
+<th>Hasil yang harus terbukti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QA-001</td>
+<td>Registrasi paralel dengan identitas legal yang sama</td>
+<td>Tidak lahir dua membership terlarang; ada audit attempt</td>
+</tr>
+<tr class="even">
+<td>QA-002</td>
+<td>Redemption voucher sama bersamaan oleh dua registrasi</td>
+<td>Satu sukses, lainnya ditolak</td>
+</tr>
+<tr class="odd">
+<td>QA-003</td>
+<td>Input sponsor menjadikan cycle</td>
+<td>Ditolak dengan pesan aman</td>
+</tr>
+<tr class="even">
+<td>QA-004</td>
+<td>Sponsor view downline yang bukan haknya</td>
+<td>Ditolak (403/404 menurut kebijakan)</td>
+</tr>
+<tr class="odd">
+<td>QA-005</td>
+<td>20 webhook pembayaran identik</td>
+<td>Satu order confirmation dan satu set jurnal terkait</td>
+</tr>
+<tr class="even">
+<td>QA-006</td>
+<td>Order dua SKU: fisik eligible + digital pending legal</td>
+<td>Tidak menghitung digital sebagai basis komisi</td>
+</tr>
+<tr class="odd">
+<td>QA-007</td>
+<td>Payment confirmed, shipment gagal</td>
+<td>Order tetap konsisten; antrean retry; tidak menipu status
+delivered</td>
+</tr>
+<tr class="even">
+<td>QA-008</td>
+<td>Refund satu line dari mixed order</td>
+<td>Only affected amount/item reversed, audit retained</td>
+</tr>
+<tr class="odd">
+<td>QA-009</td>
+<td>Commission worker crash setelah DB commit</td>
+<td>Retry aman tanpa hasil duplikat</td>
+</tr>
+<tr class="even">
+<td>QA-010</td>
+<td>Marketing plan berganti di tengah periode</td>
+<td>Perhitungan mengikuti version/effective rules resmi; histori tidak
+berubah diam-diam</td>
+</tr>
+<tr class="odd">
+<td>QA-011</td>
+<td>Recalculate input sama</td>
+<td>Output deterministik dan bisa dibandingkan hasil manual</td>
+</tr>
+<tr class="even">
+<td>QA-012</td>
+<td>Finance approval oleh actor maker yang sama</td>
+<td>Ditolak sesuai dual control</td>
+</tr>
+<tr class="odd">
+<td>QA-013</td>
+<td>Transfer timeout dengan status unknown</td>
+<td>Tidak otomatis mentransfer kedua kali</td>
+</tr>
+<tr class="even">
+<td>QA-014</td>
+<td>Refund setelah komisi dibayarkan</td>
+<td>Proses penyesuaian/clawback hanya berdasarkan kebijakan resmi,
+jurnal transparan</td>
+</tr>
+<tr class="odd">
+<td>QA-015</td>
+<td>Load 1M+ synthetic members, highly skewed tree</td>
+<td>Pagination, latency, queue lag dan indeks terdokumentasi</td>
+</tr>
+<tr class="even">
+<td>QA-016</td>
+<td>DB restore drill, payment callback setelah restore</td>
+<td>Invariant jurnal dan dedupe tetap terjaga</td>
+</tr>
+<tr class="odd">
+<td>QA-017</td>
+<td>Data export/deletion request</td>
+<td>Dikelola sesuai hak pengguna dan kewajiban retensi</td>
+</tr>
+<tr class="even">
+<td>QA-018</td>
+<td>Backfill commission event sengaja diulang</td>
+<td>Tidak membuat alokasi ganda</td>
+</tr>
+<tr class="odd">
+<td>QA-019</td>
+<td>Member membeli produk untuk kedua kalinya</td>
+<td>Order baru tercatat; histori dan klasifikasi repeat benar menurut
+aturan resmi; voucher registrasi tidak diminta</td>
+</tr>
+<tr class="even">
+<td>QA-020</td>
+<td>Admin mengubah nilai/rule repeat di tengah periode</td>
+<td>Versi baru berlaku sesuai tanggal efektif; histori dan komisi lama
+tidak berubah</td>
+</tr>
+<tr class="odd">
+<td>QA-021</td>
+<td>Repeat order menerima webhook identik berulang</td>
+<td>Hanya satu pembayaran sah dan satu alokasi tiap
+penerima/aturan/event</td>
+</tr>
+<tr class="even">
+<td>QA-022</td>
+<td>Repeat order di-refund sesudah komisi diproses</td>
+<td>Reversal ter-audit sesuai aturan; jurnal tetap seimbang</td>
+</tr>
+<tr class="odd">
+<td>QA-023</td>
+<td>SKU digital belum legal eligible dan komisi repeat belum
+disetujui</td>
+<td>Order boleh diproses sesuai izin; tidak ada accrual/payout komisi
+ilegal/belum disetujui</td>
+</tr>
+<tr class="even">
+<td>QA-024</td>
+<td>Security suite <code>SEC-001</code> s.d. <code>SEC-012</code>
+(§11.6)</td>
+<td>Semua kasus negatif, konkurensi, dan pemulihan lulus sebelum
+go-live; status tes belum dijalankan</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="16-tahap-implementasi-dan-deliverables">16. Tahap implementasi
+dan deliverables</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Aktivitas</th>
+<th>Output</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F0 — Business &amp; Legal</td>
+<td>Kunci produk, izin, hak distribusi, kanal, kode etik, marketing plan
+lengkap, simulasi &amp; pajak</td>
+<td>Dokumen resmi dan signed decision register</td>
+<td>[GATE L0]</td>
+</tr>
+<tr class="even">
+<td>F1 — Domain &amp; Threat Modeling</td>
+<td>DDD boundaries, state machine, money movement, genealogy rule, SLO,
+role matrix</td>
+<td>PRD + domain map + security model</td>
+<td>[GATE A1]</td>
+</tr>
+<tr class="odd">
+<td>F2 — Schema &amp; Prototype</td>
+<td>ERD, constraints, OpenAPI, migrasi awal, UI flows, synthetic data
+generator</td>
+<td>Detailed system design + API contracts</td>
+<td>[GATE A2]</td>
+</tr>
+<tr class="even">
+<td>F3 — Core Platform</td>
+<td>Auth, member, genealogy, product, orders, payment, fulfillment,
+refunds</td>
+<td>Operational dry-run</td>
+<td>[GATE P1]</td>
+</tr>
+<tr class="odd">
+<td>F4 — Financial Engine</td>
+<td>Approved commission formulas, test vectors, ledger, payout,
+reconciliation</td>
+<td>Finance E2E sandbox</td>
+<td>[GATE F1]</td>
+</tr>
+<tr class="even">
+<td>F5 — Pilot</td>
+<td>Feature flag, limited members, real-world operations, controlled
+payout &amp; support</td>
+<td>Pilot report + incident log</td>
+<td>[GATE P2]</td>
+</tr>
+<tr class="odd">
+<td>F6 — Scale Readiness</td>
+<td>1M synthetic load test, optimisasi, DR, security audit,
+monitoring</td>
+<td>Capacity report + go-live plan</td>
+<td>[GATE S1]</td>
+</tr>
+<tr class="even">
+<td>F7 — Rollout</td>
+<td>Phased cohorts, reconciliation daily, rollback/kill switch</td>
+<td>Production sign-off</td>
+<td>[GATE G1]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jangan melewati gate</strong> hanya karena prototype UI sudah
+bagus. Pemecahan sprint dilakukan sesudah F0/F1 disetujui, bukan menebak
+durasi dari sekarang.</p>
+<hr />
+<h2 id="17-struktur-repository-dan-dokumen-yang-harus-dibuat">17.
+Struktur repository dan dokumen yang harus dibuat</h2>
+<pre class="text"><code>mlm-platform/
+├── AGENTS.md
+├── README.md
+├── apps/
+│   ├── web/
+│   ├── api/
+│   └── worker/
+├── packages/
+│   ├── shared/
+│   ├── database/
+│   └── contracts/
+├── docs/
+│   ├── 00-PROJECT_BLUEPRINT.md            # dokumen ini
+│   ├── 01-BUSINESS_REQUIREMENTS.md         # persona, alur, status, pricing
+│   ├── 02-COMPLIANCE_MATRIX.md             # legal sources, evidence, signoffs
+│   ├── 03-PRODUCT_CLASSIFICATION.md        # review fisik/digital tiap SKU
+│   ├── 04-MARKETING_PLAN_HYBRID.md         # BELUM BOLEH DIISI ASUMSI
+│   ├── 05-COMMISSION_TEST_VECTORS.md       # contoh resmi, rekonsiliasi manual
+│   ├── 06-GENEALOGY_POLICY.md              # sponsor tunggal, koreksi admin
+│   ├── 07-COMMERCE_FULFILLMENT.md          # payment, stock, digital entitlement
+│   ├── 08-FINANCIAL_LEDGER_AND_PAYOUT.md   # journal, approval, reconciliation
+│   ├── 09-SYSTEM_ARCHITECTURE.md           # context/container/deployment
+│   ├── 10-DATABASE_ERD_AND_INDEXES.md      # skema, constraints, performance
+│   ├── 11-API_CONTRACTS.md                 # OpenAPI + event contracts
+│   ├── 12-SECURITY_PRIVACY_THREAT_MODEL.md # RBAC, PII, incident
+│   ├── 13-SCALE_SLO_CAPACITY_PLAN.md       # 1M+ synthetic workloads
+│   ├── 14-QA_REGRESSION_PLAN.md            # deterministic + finance tests
+│   ├── 15-RUNBOOKS_AND_DR.md               # support, restore, on-call
+│   ├── 16-PRD_MVP_BACKLOG.md               # epics, stories, acceptance
+│   ├── 17-DECISION_REGISTER.md             # ADR, signoff, open decisions
+│   └── adr/
+├── .agents/
+│   └── skills/
+│       ├── mlm-domain/SKILL.md
+│       ├── genealogy-engine/SKILL.md
+│       ├── commission-engine/SKILL.md
+│       ├── financial-ledger/SKILL.md
+│       ├── security-review/SKILL.md
+│       └── qa-regression/SKILL.md
+└── tests/
+    ├── integration/
+    ├── security/
+    ├── finance/
+    └── load/</code></pre>
+<p><strong>Status dokumen pendamping:</strong> mayoritas masih rencana;
+<code>DECISION_REGISTER_v0.7.md</code> telah dibuat sebagai catatan
+persetujuan desain. Belum ada klaim implementasi atau pengujian
+sistem.</p>
+<h3 id="aturan-untuk-codex--agentsmd-usulan">Aturan untuk Codex /
+<code>AGENTS.md</code> (usulan)</h3>
+<p><strong>Prioritas eksekusi:</strong> ikuti prinsip ringkas &amp;
+clean coding pada §0.1; jangan menjadikan rancangan blueprint alasan
+menambah fitur yang belum diminta.</p>
+<ol type="1">
+<li>Baca dokumen blueprint dan setiap policy relevan sebelum
+coding.</li>
+<li>Jangan buat atau tebak formula hybrid, level bonus, nilai
+persentase, biaya member atau minimum payout.</li>
+<li>Jangan membuat komisi dari perekrutan dan jangan mengaktifkan komisi
+SKU digital tanpa persetujuan legal SKU.</li>
+<li>Jangan mengubah saldo komisi langsung; gunakan immutable, balanced
+ledger.</li>
+<li>Semua perubahan uang butuh transaksi DB, idempotency, audit, dan tes
+regresi.</li>
+<li>Sponsor adalah parent langsung; jangan tambahkan placement manual.
+Koreksi sponsor hanya oleh admin dengan bukti dan audit.</li>
+<li>Kunci kepercayaan: semua angka/ID sensitif dihitung dan dicek di
+server; izin per-record; idempotency + transaksi DB; MFA + maker-checker
+untuk aksi berisiko; jalankan security tests §11.6.</li>
+<li>Pembacaan genealogy harus dibatasi depth/pagination; hindari N+1 dan
+full-tree browser.</li>
+<li>Setiap perubahan aturan harus versioned dan punya effective
+dates.</li>
+<li>Dilarang log secret/NIK/rekening/token. Jangan menggunakan data real
+untuk load test.</li>
+<li>Jika spesifikasi [TBD]/[BLOCKER], hasilkan pertanyaan/ADR,
+<strong>bukan implementasi spekulatif</strong>.</li>
+<li>Implementasi finance butuh review manusia dan <em>no-go</em> jika
+invariant gagal.</li>
+<li>Lakukan perubahan bertahap; jangan merusak alur lama tanpa migrasi
+dan regression tests.</li>
+<li>Untuk setiap task, ubah file seminimal mungkin, gunakan nama yang
+deskriptif, hindari abstraksi/dependensi tanpa kebutuhan nyata.</li>
+<li>Selesai tiap task: laporkan file diubah, test benar-benar
+dijalankan, hasil, risiko, dan next step dalam format singkat
+(§0.1).</li>
+</ol>
+<hr />
+<h2 id="18-risiko-utama-dan-mitigasi">18. Risiko utama dan mitigasi</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Risiko</th>
+<th>Tingkat</th>
+<th>Mitigasi sebelum go-live</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Produk digital ternyata jasa/lisensi tidak memenuhi ketentuan
+penjualan langsung</td>
+<td>Kritis</td>
+<td>Klasifikasi SKU dengan legal opinion; default deny commission</td>
+</tr>
+<tr class="even">
+<td>Marketing plan hybrid tidak jelas, melanggar larangan skema
+piramida</td>
+<td>Kritis</td>
+<td>Marketing plan tertulis, model pendapatan dari penjualan barang,
+simulasi dan sign-off legal</td>
+</tr>
+<tr class="odd">
+<td>Salah hitung atau komisi ganda</td>
+<td>Kritis</td>
+<td>Deterministic engine, idempotency, test vectors, ledger, run
+approval</td>
+</tr>
+<tr class="even">
+<td>Ketidaksesuaian nominal bank vs ledger</td>
+<td>Kritis</td>
+<td>Maker-checker, bank reconciliation, exception queue, payout
+freeze</td>
+</tr>
+<tr class="odd">
+<td>Data pribadi jaringan bocor lewat genealogy</td>
+<td>Kritis</td>
+<td>Scoped authorization, field-level permissions, audit, privacy
+tests</td>
+</tr>
+<tr class="even">
+<td>Query turunan member membuat DB lambat</td>
+<td>Tinggi</td>
+<td>Bounded queries, indexed ancestry, denormalized read model,
+synthetic load</td>
+</tr>
+<tr class="odd">
+<td>Traffic naik saat kampanye/pendaftaran massal</td>
+<td>Tinggi</td>
+<td>WAF, rate limit, queue/backpressure, autoscale, load test</td>
+</tr>
+<tr class="even">
+<td>Perubahan marketing plan merusak histori</td>
+<td>Tinggi</td>
+<td>Versioned plans, effective dates, snapshot, migration plan</td>
+</tr>
+<tr class="odd">
+<td>Refund produk digital tidak bisa menghapus akses</td>
+<td>Tinggi</td>
+<td>Entitlement revocation, license audit, refund policy</td>
+</tr>
+<tr class="even">
+<td>Vendor payment/courier/digital provider gagal</td>
+<td>Tinggi</td>
+<td>Outbox/inbox, retry, circuit breaker, manual queue,
+reconciliation</td>
+</tr>
+<tr class="odd">
+<td>Tim membuat UI/fitur sebelum aturan resmi disetujui</td>
+<td>Tinggi</td>
+<td>Gate F0 dan Definition of Ready</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="19-agenda-keputusan-pertama-workshop-f0">19. Agenda keputusan
+pertama (workshop F0)</h2>
+<p><strong>Sesi A — Legal &amp; Produk</strong></p>
+<ol type="1">
+<li>Siapa badan usaha, KBLI/NIB/izin, dan siapa legal reviewer?</li>
+<li>SKU fisik apa saja; adakah hak distribusi eksklusif dan izin/standar
+produk?</li>
+<li>Produk digital sebenarnya <em>apa</em> (unduhan, lisensi, kursus,
+akses SaaS, langganan, voucher, layanan)? Apakah kepemilikan dapat
+dialihkan?</li>
+<li>Produk mana boleh masuk saluran penjualan langsung dan menjadi basis
+komisi? Apa saja yang harus dikecualikan?</li>
+</ol>
+<p><strong>Sesi B — Jaringan &amp; Hybrid Plan</strong></p>
+<ol start="5" type="1">
+<li>Hybrid berarti gabungan struktur atau gabungan jenis bonus apa?
+Sediakan dokumen marketing plan <strong>resmi</strong>.</li>
+<li>Sponsor tree tunggal [FIX]. Pastikan prosedur koreksi admin,
+pembatalan voucher, dan aturan rank yang belum diputuskan.</li>
+<li>Contoh 10–30 member dan beberapa transaksi; tunjukkan expected
+payout <strong>dari keputusan bisnis</strong>, bukan hasil karangan
+developer.</li>
+</ol>
+<p><strong>Sesi C — Keuangan &amp; Operasional</strong></p>
+<ol start="8" type="1">
+<li>Kapan penjualan dianggap eligible? Bagaimana refund, retur,
+keterlambatan dan chargeback?</li>
+<li>Kebijakan bank, tax, pencairan, pembukuan, rekonsiliasi dan
+dispute?</li>
+<li>Berapa proyeksi DAU, orders/day, peak concurrent users dan peak RPS
+pada masa pertumbuhan?</li>
+</ol>
+<p><strong>Output workshop:</strong> satu signed decision register,
+product eligibility matrix, marketing plan &amp; manual test vectors,
+legal/compliance matrix, dan persetujuan membuka F1.</p>
+<hr />
+<h2 id="20-rencana-kerja-berikutnya-urutan-eksekusi-yang-konkret">20.
+Rencana kerja berikutnya (urutan eksekusi yang konkret)</h2>
+<p><strong>Langkah 1 — Sekarang:</strong> 21 keputusan desain sudah
+disahkan pada v0.7. Berikutnya isi <code>O-001</code> sampai
+<code>O-005</code> minimal, dan tunjuk penanggung jawab
+Legal/Finance/Product/Engineering.</p>
+<p><strong>Langkah 2:</strong> buat <code>02-COMPLIANCE_MATRIX.md</code>
+dan <code>03-PRODUCT_CLASSIFICATION.md</code> dari daftar SKU nyata,
+termasuk larangan dan eligibility per item. Jangan menyamaratakan semua
+digital.</p>
+<p><strong>Langkah 3:</strong> buat
+<code>04-MARKETING_PLAN_HYBRID.md</code> <strong>berdasarkan dokumen
+bisnis</strong> berikut contoh resmi perhitungan; belum perlu coding
+commission engine.</p>
+<p><strong>Langkah 4:</strong> tetapkan alur voucher dibeli → ditebus →
+aktivasi, <strong>Repeat Order</strong> dan definisi eligible purchase,
+state machine order/refund/ledger, lalu buat ERD versi pertama dan
+OpenAPI. Sponsor tree tunggal sudah [FIX].</p>
+<p><strong>Langkah 5:</strong> baru berikan Codex task kecil untuk
+skeleton repo, identity, member, genealogy dan commerce, dengan unit
+tests dan tanpa komisi aktif.</p>
+<p><strong>Langkah 6:</strong> setelah Legal+Finance menyetujui plan
+&amp; test vectors, implementasikan simulator komisi dulu, lalu accrual,
+reversal, ledger dan payout dengan audit/regression gate.</p>
+<p><strong>Langkah 7:</strong> pilot terbatas kemudian benchmark data
+sintetik 1 juta+ dan siapkan rollout bertahap.</p>
+<h3 id="definisi-keberhasilan-step-1">Definisi keberhasilan STEP 1</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />Visi, skala, model
+perusahaan, tipe produk, dan label plan dicatat.</label></li>
+<li><label><input type="checkbox" checked="" />Rancangan modul, domain,
+arsitektur, ERD konseptual, dan acceptance gates ditulis.</label></li>
+<li><label><input type="checkbox" checked="" />Daftar risiko, kriteria
+MVP, bahan QA dan dokumen lanjutan tersedia.</label></li>
+<li><label><input type="checkbox" checked="" />Keputusan yang belum
+diketahui ditandai secara eksplisit.</label></li>
+<li><label><input type="checkbox" />Identitas perusahaan, daftar SKU,
+marketing plan resmi, izin/legal review, dan angka workload
+<strong>BELUM DITERIMA</strong>.</label></li>
+<li><label><input type="checkbox" />Blueprint belum mendapatkan sign-off
+bisnis, legal, finance dan engineering.</label></li>
+</ul>
+<hr />
+<p><strong>Pernyataan akhir:</strong> Blueprint ini adalah
+<strong>baseline diskusi teknis dan compliance</strong>. Sistem
+produksi, khususnya <em>digital commission eligibility</em>, <em>hybrid
+compensation calculation</em> dan <em>payout</em>, tetap dalam status
+<strong>BLOCKED</strong> sampai sumber aturan dan persetujuan resmi
+diterima.</p>
+<hr />
+<h2
+id="21-infrastruktur-hepipro--status-aktual-siap-untuk-development-belum-produksi">21.
+Infrastruktur HepiPro — status aktual [SIAP UNTUK DEVELOPMENT, BELUM
+PRODUKSI]</h2>
+<h3 id="211-checkpoint-yang-sudah-selesai">21.1 Checkpoint yang sudah
+selesai</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Pekerjaan</th>
+<th>Status / bukti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VPS IDCloudHost <code>hepipro-server-01</code></td>
+<td><strong>Running</strong>, IP <code>103.181.142.34</code></td>
+</tr>
+<tr class="even">
+<td>SSH key ED25519 dibuat di Windows dan public key dipasang di
+provider</td>
+<td><strong>DONE</strong></td>
+</tr>
+<tr class="odd">
+<td>SSH dari PowerShell Windows menggunakan key dan passphrase</td>
+<td><strong>DONE</strong>; login sebagai <code>hepiproadmin</code>
+berhasil</td>
+</tr>
+<tr class="even">
+<td>VS Code Remote - SSH ke <code>hepipro-vps</code></td>
+<td><strong>DONE</strong>; indikator <code>SSH: hepipro-vps</code>
+terlihat</td>
+</tr>
+<tr class="odd">
+<td>Tes terminal
+<code>whoami &amp;&amp; hostname &amp;&amp; pwd</code></td>
+<td><strong>DONE menurut konfirmasi pengguna</strong></td>
+</tr>
+<tr class="even">
+<td><code>sudo apt update</code></td>
+<td><strong>DONE</strong>; daftar paket diperbarui</td>
+</tr>
+<tr class="odd">
+<td><code>sudo apt upgrade -y</code></td>
+<td><strong>DONE menurut konfirmasi pengguna</strong></td>
+</tr>
+<tr class="even">
+<td>UFW diaktifkan setelah mengizinkan <code>22/tcp</code></td>
+<td><strong>DONE</strong>; <code>Status: active</code> dilaporkan</td>
+</tr>
+<tr class="odd">
+<td>Login SSH key baru setelah UFW aktif</td>
+<td><strong>DONE</strong>; koneksi PowerShell berhasil</td>
+</tr>
+<tr class="even">
+<td>Konfigurasi <code>/etc/ssh/sshd_config.d/00-hepipro.conf</code></td>
+<td>Ditulis <code>PasswordAuthentication no</code> dan
+<code>PermitRootLogin no</code>; <code>sshd -t</code> dan reload tanpa
+error</td>
+</tr>
+<tr class="odd">
+<td>Uji koneksi SSH key setelah reload</td>
+<td><strong>DONE</strong>; koneksi berhasil dengan passphrase</td>
+</tr>
+<tr class="even">
+<td>Folder <code>/home/hepiproadmin/hepipro-platform</code></td>
+<td><strong>DONE menurut konfirmasi pengguna</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kualifikasi keamanan:</strong> tes login key berhasil. Belum
+ada verifikasi independen hasil efektif <code>sshd -T</code> setelah
+pengaturan, tes penolakan password, audit menyeluruh, backup, atau
+monitoring. Jangan menyebut server aman 100% atau siap produksi.
+Fingerprint host yang terlihat saat koneksi pertama belum diverifikasi
+independen ke provider.</p>
+<h3 id="212-konfigurasi-vs-code-remote-ssh--referensi">21.2 Konfigurasi
+VS Code Remote SSH — referensi</h3>
+<p>File di Windows: <code>C:/Users/User/.ssh/config</code></p>
+<pre class="sshconfig"><code>Host hepipro-vps
+    HostName 103.181.142.34
+    User hepiproadmin
+    IdentityFile C:/Users/User/.ssh/hepipro_vps_id_ed25519
+    IdentitiesOnly yes</code></pre>
+<p>Buka VS Code → <code>Ctrl+Shift+P</code> → <strong>Remote-SSH:
+Connect to Host</strong> → <code>hepipro-vps</code>. Masukkan
+<strong>passphrase</strong> bila diminta. Jangan memasukkan isi private
+key ke repo atau prompt Codex.</p>
+<h3 id="213-status-koneksi-domain">21.3 Status koneksi domain</h3>
+<ul>
+<li><strong>[FIX]</strong> domain: <code>hepipro.com</code>.</li>
+<li><strong>[REKOMENDASI]</strong> dashboard member menggunakan path
+<code>https://hepipro.com/app</code> (bukan subdomain terpisah).</li>
+<li><strong>[BELUM]</strong> DNS A record ke
+<code>103.181.142.34</code>, aturan <code>www</code>, reverse proxy,
+sertifikat HTTPS/TLS, dan aplikasi web. Jangan arahkan domain seolah
+website sudah berjalan.</li>
+<li><strong>[BELUM]</strong> instalasi dan integrasi Codex di workspace
+remote.</li>
+</ul>
+<h3 id="214-scope-vps-tahap-pertama">21.4 Scope VPS tahap pertama</h3>
+<p>VPS 2 GB RAM digunakan untuk development, pembelajaran, dan pilot
+ringan. <strong>Jangan mengartikan kapasitas ini memadai untuk 1 juta
+member aktif secara bersamaan.</strong> Sebelum transaksi riil,
+diperlukan pengujian beban, backup+restore, observabilitas, dan
+pengamanan aplikasi.</p>
+<h2 id="22-langkah-selanjutnya--codex--folder-proyek-belum-selesai">22.
+Langkah selanjutnya — Codex &amp; folder proyek [BELUM SELESAI]</h2>
+<p><strong>Satu langkah berikutnya untuk pengguna:</strong> pada VS Code
+yang indikatornya <code>SSH: hepipro-vps</code>, pilih <strong>File →
+Open Folder</strong>, masukkan
+<code>/home/hepiproadmin/hepipro-platform</code>, lalu pastikan folder
+tersebut terlihat di Explorer.</p>
+<p>Setelah folder terbuka, kerjakan satu per satu (jangan otomatis
+menjalankan semua):</p>
+<ol type="1">
+<li><strong>Pasang Codex</strong> dari extension resmi OpenAI di VS Code
+remote. Jika dibutuhkan pilih instal pada SSH Host. Login memakai akun
+yang berhak memakai Codex. <strong>[BELUM]</strong></li>
+<li><strong>Masukkan <code>PROJECT_BLUEPRINT.md</code> ke folder
+proyek</strong>; pastikan Codex dapat membacanya.
+<strong>[BELUM]</strong></li>
+<li><strong>Inisialisasi Git/repository</strong>,
+<code>.gitignore</code>, <code>README.md</code>, dan
+<code>AGENTS.md</code> berisi guardrail tanpa rahasia.
+<strong>[BELUM]</strong></li>
+<li><strong>Prompt awal Codex:</strong> audit folder/blueprint dan
+usulkan struktur proyek; jangan membuat rumus komisi, database produksi,
+atau deploy tanpa tugas eksplisit. <strong>[BELUM]</strong></li>
+<li><strong>Kerangka MVP</strong> baru dibuat bertahap, dites, dan
+dicatat. <strong>[BELUM]</strong></li>
+</ol>
+<p><strong>Aturan pemilik proyek nol coding:</strong> setiap giliran
+hanya satu perintah atau satu aksi jelas. Setelah DONE, verifikasi hasil
+baru lanjut. Jangan terlalu banyak langkah atau konfigurasi tambahan
+yang belum mendukung MVP.</p>
+<p><strong>Tetap diblokir:</strong> komisi Hybrid/Repeat Order, sumber
+bonus dari voucher pendaftaran, eligibility produk digital,
+hukum/perizinan, aturan payout, dan data/member produksi sampai dokumen
+bisnis serta legal disetujui. Semua komisi tetap <code>[TBD]</code>.</p>
+<hr />
+<h2 id="riwayat-perubahan">Riwayat perubahan</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Versi</th>
+<th>Tanggal</th>
+<th>Perubahan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>6 Nov 2026</td>
+<td>Blueprint awal single-company MLM, hybrid TBD, skala 1 juta+.</td>
+</tr>
+<tr class="even">
+<td>0.2</td>
+<td>6 Nov 2026</td>
+<td>Standar proses &amp; coding: to the point, clean code, minimal diff,
+no overengineering, no breaking changes, disiplin test, template
+Codex.</td>
+</tr>
+<tr class="odd">
+<td>0.3</td>
+<td>6 Nov 2026</td>
+<td>Panduan untuk pemilik proyek nol coding: langkah klik-per-klik,
+salin-tempel, verifikasi, penanganan error, dan checkpoint.</td>
+</tr>
+<tr class="even">
+<td>0.4</td>
+<td>6 Nov 2026</td>
+<td>Sinkronisasi STEP 2: sponsor langsung, tanpa placement, tanpa batas
+downline/kedalaman, HP code dinamis, sponsor default, admin correction,
+member Aktif saja merekrut, registrasi/aktivasi otomatis dengan voucher
+berbayar, dan legal gate voucher.</td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td>6 Nov 2026</td>
+<td>Tambah Repeat Order menggunakan order engine existing, komisi yang
+bisa dikonfigurasi via versioned rule, legal gate, aturan
+refund/idempotency, API, QA, dan keputusan TBD.</td>
+</tr>
+<tr class="even">
+<td>0.6</td>
+<td>6 Nov 2026</td>
+<td>Tambah Security &amp; Anti-Fraud Plan: threat matrix, guardrails
+Codex, CI/security tests, pengamanan voucher/sponsor/komisi/payout,
+incident response, release gate dan tes SEC-001–012.</td>
+</tr>
+<tr class="odd">
+<td>0.7</td>
+<td>6 Nov 2026</td>
+<td>Persetujuan 21 usulan teknis A01–D07 sebagai FIX (sebagian FIX
+konsep/prinsip); A05 Redis + BullMQ tetap USULAN; tambah decision
+register dan daftar TBD yang dilindungi.</td>
+</tr>
+<tr class="even">
+<td>0.8</td>
+<td>6 Nov 2026</td>
+<td>Branding platform diganti menjadi HepiPro, kode member tetap
+<code>HP</code>.</td>
+</tr>
+<tr class="odd">
+<td>0.9</td>
+<td>6 Nov 2026</td>
+<td>Catat SSH Key IDCloudHost dan SOP koneksi VS Code Remote-SSH secara
+aman; saat itu IP/status koneksi belum terverifikasi.</td>
+</tr>
+<tr class="even">
+<td>0.10</td>
+<td>6 Nov 2026</td>
+<td>Catat VPS Running, domain hepipro.com, IP, Remote-SSH berhasil,
+update OS/firewall/SSH, folder proyek sudah dibuat, serta tugas
+berikutnya untuk Codex. Komisi/legal tetap TBD.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

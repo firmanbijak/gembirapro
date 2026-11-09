@@ -1,0 +1,31 @@
+# Local dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Local tooling and caches
+.tools/
+.npm-cache/
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+
+# Local archives and editor backups
+HepiPro_Progress_Landing_Page_v1.zip
+nano.*.save
+
+# Local archives and editor backups
+HepiPro_Progress_Landing_Page_v1.zip
+nano.*.save
+
+__pycache__/
+*.pyc
