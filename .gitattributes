@@ -1,0 +1,3 @@
+# Preserve the exact bytes checked by the pinned address snapshot importer.
+/db/data/indonesia/regions.json text eol=lf
+/db/data/indonesia/source-files.sha256 text eol=lf
