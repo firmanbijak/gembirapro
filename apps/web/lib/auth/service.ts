@@ -1,3 +1,4 @@
+import {GoogleAccountNotLinkedError} from './google-errors.ts';
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { createTrustedDeviceService, readTrustedDeviceCookie, type AccountRole, type ActiveSessionVerifier } from "../mfa/trusted-devices.ts";
@@ -11,11 +12,11 @@ type Identity = { member_id: string; email: string; password_hash: string | null
   mfa_enabled: boolean; credential_version: string; updated_at: Date; credential_updated_at: string; superadmin: boolean };
 type Session = { id: string; family_id: string; member_id: string; token_hash: Buffer; credential_version: string; state: string;
   authenticated_at: Date; expires_at: Date; mfa_method: string; mfa_verified_at: Date | null;
-  primary_method?: "PASSWORD" | "EMAIL_CODE" | "ADMIN_CODE"; trusted_device_id: string | null; otp_process_id: string | null; otp_credential_cipher: Buffer | null };
+  primary_method?: "PASSWORD" | "EMAIL_CODE" | "ADMIN_CODE" | "GOOGLE"; trusted_device_id: string | null; otp_process_id: string | null; otp_credential_cipher: Buffer | null };
 export type LoginPolicy = { sessionSeconds: number; pendingSeconds: number; freshMfaSeconds: number;
   windowSeconds: number; accountLimit: number; globalLimit: number; passwordMinLength: number };
 export type LoginResult = { state: "ACTIVE" | "MFA_REQUIRED"; cookie: ServerCookie; deviceCookie?: ServerCookie };
-export type AuthenticatedSession = Readonly<{ memberId: string; role: AccountRole; freshMfa: boolean; primaryMethod?: "PASSWORD"|"EMAIL_CODE"|"ADMIN_CODE" }>;
+export type AuthenticatedSession = Readonly<{ memberId: string; role: AccountRole; freshMfa: boolean; primaryMethod?: "PASSWORD"|"EMAIL_CODE"|"ADMIN_CODE"|"GOOGLE" }>;
 const unix = (date: Date) => Math.floor(date.getTime() / 1000);
 
 // Authorized onboarding/operations only. No public provisioning/role endpoint.
@@ -75,7 +76,7 @@ export function createLoginService(options: {
     if (!session || session.credential_version !== account.credential_version) throw new LoginError("UNAUTHORIZED");
     if (!allowPending) {
       if (session.state !== "ACTIVE") throw new LoginError("MFA_REQUIRED");
-      if (requiresMfa(account)) {
+      if (requiresMfa(account) && !(session.primary_method === 'GOOGLE' && account.superadmin)) {
         if (session.mfa_method === "trusted_device") {
           if (!await validTrustedDevice(db, session)) throw new LoginError("MFA_REQUIRED");
         } else if (session.mfa_method !== "otp" || !session.mfa_verified_at) throw new LoginError("MFA_REQUIRED");
@@ -149,12 +150,14 @@ export function createLoginService(options: {
       return jwt(session);
     });
   }
-  async function primaryLogin(db:PoolClient,account:Identity,previousCookie:string|null,method:"PASSWORD"|"EMAIL_CODE"|"ADMIN_CODE"="PASSWORD"):Promise<LoginResult>{
+  async function primaryLogin(db:PoolClient,account:Identity,previousCookie:string|null,method:"PASSWORD"|"EMAIL_CODE"|"ADMIN_CODE"|"GOOGLE"="PASSWORD"):Promise<LoginResult>{
         const created = await newSession(db, account, "PENDING", policy.pendingSeconds);
         if(method!=="PASSWORD")created.row=(await db.query<Session>("UPDATE auth_sessions SET primary_method=$2 WHERE id=$1 RETURNING *",[created.row.id,method])).rows[0];
         const decision = await primaryTrusted.evaluateLogin(jwt(created.row, PRIMARY_AUDIENCE), previousCookie, db);
         let state: LoginResult["state"] = "MFA_REQUIRED";
-        if (decision.satisfied) {
+        // Owner decision: verified Google login opens the Superadmin dashboard;
+        // this does not grant a fresh MFA proof for sensitive operations.
+        if (decision.satisfied || (method === 'GOOGLE' && account.superadmin)) {
           const trustedId = decision.via === "trusted_device" ? readTrustedDeviceCookie(previousCookie)!.split(".")[0] : null;
           const updated = await db.query<Session>(`UPDATE auth_sessions SET state='ACTIVE',mfa_method=$2,trusted_device_id=$3,
             expires_at=clock_timestamp()+make_interval(secs=>$4) WHERE id=$1 RETURNING *`,
@@ -174,6 +177,24 @@ export function createLoginService(options: {
         return { state, cookie: sessionCookie(created.value, created.row.expires_at) };
   }
   return {
+    async limitGoogleLogin(subject:string,email:string|null){
+      const account=(await pool.query<{email:string}>(`SELECT c.email FROM login_credentials c
+        LEFT JOIN google_oauth_links l ON l.member_id=c.member_id WHERE l.subject=$1 OR c.email=$2
+        ORDER BY (l.subject=$1) DESC NULLS LAST LIMIT 1`,[subject,email])).rows[0];
+      if(!await rate(account?.email??'google:'+digest(subject).toString('hex')))throw new LoginError('RATE_LIMITED');
+    },
+    // Internal OIDC bridge. Caller validates Google and consumes its state in
+    // this SAME transaction. Browser inputs never call this method directly.
+    async loginWithGoogle(db:PoolClient,subject:string):Promise<LoginResult>{
+      const link=await db.query<{member_id:string}>(
+        'SELECT member_id FROM google_oauth_links WHERE subject=$1 FOR SHARE',[subject]);
+      if(!link.rows[0])throw new GoogleAccountNotLinkedError();
+      const account=await identity(db,link.rows[0].member_id);
+      if(!(await db.query("SELECT 1 FROM members WHERE id=$1 AND status='Aktif' FOR SHARE",[account.member_id])).rowCount)
+        throw new LoginError('FORBIDDEN');
+      // Do not accept a Trusted Device cookie across the external redirect.
+      return primaryLogin(db,account,null,'GOOGLE');
+    },
     async login(input: { email: string; password: string }, previousCookie: string | null = null): Promise<LoginResult> {
       let email: string;
       try { email = normalizeContact("email", input.email); } catch { throw new LoginError("INVALID_INPUT"); }

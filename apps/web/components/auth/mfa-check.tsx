@@ -1,8 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import {completeGoogleLogin} from '../../lib/auth/google-navigation';
 import styles from '../../app/login/login.module.css';
-export default function MfaCheck({defaultOpen=false,refreshOnSuccess=false}:{defaultOpen?:boolean;refreshOnSuccess?:boolean}){
+export default function MfaCheck({defaultOpen=false,refreshOnSuccess=false,redirectAfterLogin=false}:{defaultOpen?:boolean;refreshOnSuccess?:boolean;redirectAfterLogin?:boolean}){
  const router=useRouter();
  const [challenge,setChallenge]=useState(''),[code,setCode]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  async function call(path:string,body:Record<string,unknown>){
@@ -12,6 +13,7 @@ export default function MfaCheck({defaultOpen=false,refreshOnSuccess=false}:{def
    const data=await r.json();if(path==='send'){setChallenge(data.challengeId);setMessage('Kode keamanan dikirim ke Email akun.');}
    else{
     if(data.state!=='ACTIVE')throw new Error('Verifikasi belum selesai. Silakan coba kembali.');
+    if(redirectAfterLogin){await completeGoogleLogin(fetch,path=>window.location.replace(path));return;}
     setChallenge('');setCode('');setMessage('Verifikasi keamanan berhasil. Lanjutkan tindakan Anda.');
     if(refreshOnSuccess)router.refresh();
    }

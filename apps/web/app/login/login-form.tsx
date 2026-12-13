@@ -1,4 +1,5 @@
 'use client';
+import GoogleControls from '../../components/auth/google-controls';
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -157,6 +158,7 @@ export default function LoginForm({switchAccount=false,initialMethod='PASSWORD',
         <button type="button" className={styles.textButton} disabled={busy || checking} onClick={() => void run(restart)}>Gunakan akun lain</button>
       </div>}
     </form>
+    {phase==='LOGIN'&&<GoogleControls mode="login"/>}
     {phase==='LOGIN'&&<p className={styles.signup}>Belum punya akun? <Link href={registerHref}>Daftar Sekarang</Link></p>}
     <p className={styles.security}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12v11H6z" /><path d="M12 14v3" /></svg> Masuk dengan aman ke akun Anda.</p>
     <noscript><p className={styles.error}>Aktifkan JavaScript untuk masuk dengan aman.</p></noscript>

@@ -1,0 +1,15 @@
+.container { width: 100%; margin-top: 8px; }
+.container .button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 11px;
+  width: 100%; min-height: 48px; padding: 12px; border: 1px solid transparent;
+  border-radius: 12px; background: transparent; box-shadow: none;
+  color: #526782; font: inherit; font-size: 16px; font-weight: 600;
+  text-align: left; cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.button svg { width: 24px; height: 24px; flex: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.container .button:hover { background: #e6f2ff; color: #0753c4; }
+.container .button:focus-visible { outline: 3px solid #0753c4; outline-offset: 2px; }
+.container .button:disabled { opacity: .65; cursor: wait; }
+.error { margin: 8px 12px 0; color: #a52b27; font-size: 14px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .container .button { transition: none; } }

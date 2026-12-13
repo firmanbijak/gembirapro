@@ -1,0 +1,32 @@
+.page.page {
+  min-height: 100svh;
+  padding: 48px 32px 24px;
+  background: radial-gradient(ellipse at 5% 25%, #e4efff, transparent 58%), #f5f9ff;
+}
+.page::before { display: none; }
+.page .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: clamp(48px, 7vw, 96px); width: 100%; max-width: 1060px; margin: auto; text-align: left; }
+.page .welcome { display: block; }
+.page .logo { margin: 0 0 32px; }
+.page .logo img { width: 176px; height: auto; }
+.page .intro { display: block; }
+.page .intro h1 { font-size: clamp(32px, 3.5vw, 44px); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 20px; }
+.page .tagline { font-size: 18px; line-height: 1.65; margin: 0; color: #526782; }
+.page .illustration { display: block; position: relative; grid-area: auto; width: 176px; height: 220px; margin: 28px 0 0; }
+.page .mascot { width: 176px; height: 220px; max-height: none; object-fit: contain; animation: none; }
+.page .card.card { min-width: 0; width: 100%; padding: 36px 32px 24px; border: 1px solid #e2ebf8; border-radius: 28px; background: #fff; box-shadow: 0 16px 48px #0b234a0a; backdrop-filter: none; }
+.page .card::before { display: none; }
+.page .footer { margin: 32px 0 0; text-align: center; font-size: 13px; color: #64748b; }
+@media (max-width: 799px) {
+  .page.page { justify-content: flex-start; padding: 24px 16px; }
+  .page .layout { grid-template-columns: minmax(0, 1fr); max-width: 440px; gap: 24px; margin: 0 auto; }
+  .page .welcome { text-align: center; }
+  .page .logo { margin: 0; }
+  .page .logo img { width: 136px; }
+  .page .intro, .page .illustration { display: none; }
+  .page .card.card { padding: 28px 24px 20px; border-radius: 24px; }
+  .page .footer { margin-top: 24px; }
+}
+@media (max-width: 359px) {
+  .page.page { padding: 20px 12px; }
+  .page .card.card { padding: 24px 20px 16px; }
+}

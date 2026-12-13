@@ -1,5 +1,15 @@
 # P02-A PostgreSQL
 
+## Migrasi 0033: Login Google untuk akun existing
+
+`0033_google_oauth.up.sql` diterapkan setelah 0032 pada target yang disetujui. Tidak ada seed client, secret, akun, grant atau perubahan histori. Rollback menolak tabel yang sudah berisi data atau sesi Google. Jalankan tes pada schema disposable sebelum produksi, backup/restore existing dan rollback aplikasi wajib siap.
+
+Catatan deploy 12 Desember 2026: baseline produksi sudah sampai 0074, sehingga perubahan ini diterapkan sebagai `0075_google_oauth`, bukan 0033. SQL dan bukti backup/restore, tes serta rollback aplikasi tersimpan pada rilis server `GOOGLE-OAUTH-20261212`. Jangan menjalankan 0033 pada produksi atau menerapkan schema Google dua kali. Setelah pemilik mengisi konfigurasi, pemeriksaan menunjukkan OAuth aktif. Rilis `GOOGLE-OAUTH-FEEDBACK-20261212` menambahkan penautan otomatis dan logo tanpa migrasi atau perubahan konfigurasi Google.
+
+Sediakan `HEPIPRO_GOOGLE_OAUTH_SECRET` privat sebelum memakai `/superadmin/google-oauth`. Superadmin + MFA segar mengatur Client ID/Secret; callback selalu mengikuti origin HTTPS server: `/v1/auth/google/callback` dan harus didaftarkan persis di Google Console. Secret tidak dikembalikan API. Status awal tanpa konfigurasi adalah nonaktif. Rotasi kunci memerlukan prosedur re-enkripsi terkontrol; jangan menggantinya langsung.
+
+Keputusan pemilik terbaru: login Google pertama menautkan akun HepiPro existing yang aktif dengan Email cocok, hanya dari klaim Gmail atau Google Workspace yang sudah diverifikasi server dan memiliki otoritas Email. Tidak ada akun/member baru maupun penggantian tautan existing. Setelah tertaut, identitas memakai `sub` Google yang stabil. Email pihak ketiga tetap memakai penautan manual lewat `/dashboard/akun` dengan sesi dan password; Superadmin dan akun yang MFA-nya aktif memerlukan MFA segar. Keputusan pemilik terbaru: login Google Superadmin langsung membuka dashboard tanpa MFA HepiPro tambahan; tidak memberikan bukti MFA segar untuk tindakan sensitif. Login lainnya mengikuti kebijakan existing. Kegagalan callback menampilkan pesan aman di halaman login; jangan mencatat URL callback yang memuat code/state pada access log. Access log Caddy tidak aktif saat deploy awal; jika diaktifkan, wajib menyamarkan query callback.
+
 ## Migrasi 0027: direct redeem dan alamat (diterapkan produksi 8 November 2026)
 
 Sebelum penerapan yang disetujui: buat backup database dengan mekanisme encrypted backup existing dan validasi restore pada database disposable. Terapkan `0027_direct_redeem_addresses.up.sql` memakai runner migrasi existing, lalu panggil `importRegions(client, directory)` dari `apps/web/lib/addresses/import-regions.ts` dalam transaksi operator dengan direktori `db/data/indonesia`. Import memeriksa checksum `sources.json`; tidak mengunduh data saat runtime atau menjalankan SQL upstream. Jangan memberi aplikasi web hak menulis dataset wilayah.

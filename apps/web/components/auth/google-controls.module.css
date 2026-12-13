@@ -1,0 +1,24 @@
+.loginOption { width: 100%; margin-top: 8px; }
+.separator { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; color: #64748b; font-size: 12px; line-height: 20px; }
+.separator::before, .separator::after { content: ''; flex: 1; height: 1px; background: #e2ebf8; }
+.googleButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #747775;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 14px/20px Arial, sans-serif;
+  cursor: pointer;
+}
+.googleButton:disabled { opacity: .6; cursor: wait; }
+.googleButton:focus-visible { outline: 2px solid #0d6efd; outline-offset: 3px; }
+.googleButton:hover:not(:disabled) { background: #f8faff; }
+.googleLogo { flex: 0 0 20px; width: 20px; height: 20px; }
+.feedback { margin: 12px 0 0; color: #526782; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }

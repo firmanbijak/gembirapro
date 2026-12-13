@@ -1,0 +1,13 @@
+.toggle{display:none}
+.contents{display:flex;flex-direction:column;gap:22px;min-width:0}
+@media(min-width:701px) and (hover:hover) and (pointer:fine){
+ .sidebar.sidebar{width:72px;padding:20px 12px;gap:20px;overflow-x:hidden;transition:width 220ms ease,padding 220ms ease}
+ .sidebar.expanded{width:240px;padding:20px 18px}
+ .toggle{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:1px solid #dce7f6;border-radius:14px;color:#095ac6;background:#fff;cursor:pointer;box-shadow:0 4px 12px #0d6efd08}
+ .toggle:hover{background:#edf5ff}
+ .toggle:focus-visible{outline:3px solid #0d6efd;outline-offset:3px}
+ .contents{width:204px;opacity:1;transform:translateX(0);visibility:visible;transition:opacity 220ms ease,transform 220ms ease,visibility 0s}
+ .sidebar:not(.expanded) .contents{opacity:0;transform:translateX(-6px);visibility:hidden;pointer-events:none;transition:opacity 220ms ease,transform 220ms ease,visibility 0s 220ms}
+}
+
+@media(prefers-reduced-motion:reduce){.sidebar.sidebar,.sidebar .contents{transition:none}}

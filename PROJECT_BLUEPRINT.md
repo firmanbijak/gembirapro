@@ -10,6 +10,17 @@
 > **Sasaran skala:** **>1.000.000 member terdaftar** (bukan asumsi 1 juta pengguna bersamaan)  
 > **Penggunaan dokumen:** Acuan diskusi bisnis, legal, arsitektur, backlog, dan Codex. **Bukan izin untuk langsung go-live.**
 
+## Visibilitas penawaran Merchant [FIX — keputusan pemilik 12 Desember 2026]
+
+- Katalog member menyembunyikan penawaran yang telah melewati `ends_at` atau kuota total klaimnya habis. Gunakan waktu server dan definisi kuota existing; jangan mengubah cara menghitung stok/kuota atau menghapus histori. Daftar pengelolaan pemilik merchant tetap tersedia untuk penawaran tersebut.
+
+## Login Google [FIX — keputusan pemilik 12 Desember 2026]
+
+- Keputusan pemilik terbaru 12 Desember 2026: akun HepiPro existing yang aktif ditautkan otomatis pada login Google pertama jika Email cocok dan Google berwenang atas Email tersebut (Gmail atau Google Workspace dengan klaim domain yang cocok). Tidak membuat member baru, menggabungkan akun, atau mengganti tautan Google existing. Email pihak ketiga tetap memerlukan penautan manual dengan reautentikasi akun HepiPro.
+- Konfigurasi Client ID, Client Secret, callback dan aktif/nonaktif dikelola Superadmin dengan MFA segar. Secret terenkripsi memakai kunci server privat `HEPIPRO_GOOGLE_OAUTH_SECRET`; audit dan versi dipertahankan.
+- Keputusan pemilik terbaru 12 Desember 2026 menggantikan kewajiban MFA login Google sebelumnya: setelah OpenID Connect Google tervalidasi, Superadmin langsung masuk dashboard tanpa MFA HepiPro tambahan. Sesi, hak akses, rate limit dan pemeriksaan token tetap berlaku. Login Google tidak menghasilkan bukti MFA segar; tindakan sensitif tetap wajib step-up MFA existing. Kebijakan login non-Google dan role lain tidak berubah.
+- Baseline lokal memakai migrasi tambahan `0033_google_oauth`. Deploy 12 Desember 2026 memakai `0075_google_oauth` di atas rilis live yang sudah sampai 0074; jangan menerapkan 0033 lokal ke produksi atau menjalankan keduanya. Backup terenkripsi, restore disposable, tes integrasi dan smoke HTTPS telah PASS. Pemeriksaan setelah konfigurasi pemilik menunjukkan OAuth aktif; rilis `GOOGLE-OAUTH-FEEDBACK-20261212` menambahkan penautan otomatis tanpa migrasi baru. Tes fixture dan browser telah PASS; login Google akun nyata tetap perlu dicoba pemilik.
+
 ## 0A. Panduan eksekusi untuk pemilik proyek NOL CODING [FIX]
 
 **Profil pelaksana:** pemilik proyek tidak diasumsikan memahami coding, terminal, Git, database, deployment, atau istilah teknis. Instruksi harus **singkat, berurutan, dan dapat langsung diikuti**.
